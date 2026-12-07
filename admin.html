@@ -20,11 +20,11 @@
         <p class="text-center text-sm text-gray-500 mb-6">অ্যাডমিন প্যানেল লগইন</p>
         <div class="space-y-4">
             <input type="email" id="adminEmail" placeholder="অ্যাডমিন ইমেইল" class="w-full border p-3 rounded-lg">
-            <input type="password" id="adminPass" placeholder="পাসওয়ার্ড" class="w-full border p-3 rounded-lg">
+            <input type="password" id="adminPass" placeholder="পাসওয়ার্ড" class="w-full border p-3 rounded-lg">
             <button onclick="loginAdmin()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg">লগইন করুন</button>
         </div>
         <div class="mt-4 text-center">
-            <a href="index.html" class="text-sm text-blue-600 hover:underline">← ওয়েবসাইটে ফিরে যান</a>
+            <a href="index.html" class="text-sm text-blue-600 hover:underline">← ওয়েবসাইটে ফিরে যান</a>
         </div>
     </div>
 
@@ -69,15 +69,15 @@
                         <select id="pCategory" class="w-full border p-2.5 rounded-lg">
                             <option value="আতর">দেশী-বিদেশী আতর</option>
                             <option value="টুপি">টুপি</option>
-                            <option value="পাঞ্জাবি ও পায়জামা">পাঞ্জাবি ও পায়জামা</option>
-                            <option value="কটি ও পাগড়ী">কটি ও পাগড়ী</option>
-                            <option value="জায়নামাজ ও তসবিহ">জায়নামাজ ও তসবিহ</option>
+                            <option value="পাঞ্জাবি ও পায়জামা">পাঞ্জাবি ও পায়জামা</option>
+                            <option value="কটি ও পাগড়ী">কটি ও পাগড়ী</option>
+                            <option value="জায়নামাজ ও তসবিহ">জায়নামাজ ও তসবিহ</option>
                             <option value="কাশ্মীরি রুমাল">কাশ্মীরি রুমাল</option>
                             <option value="নামাজী হিজাব">নামাজী হিজাব</option>
                             <option value="কম্বো অফার">কম্বো অফার</option>
                         </select>
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="number" id="pPrice" placeholder="বিক্রয় মূল্য (৳)" class="w-full border p-2.5 rounded-lg">
+                            <input type="number" id="pPrice" placeholder="বিক্রয় মূল্য (৳)" class="w-full border p-2.5 rounded-lg">
                             <input type="number" id="pOldPrice" placeholder="পূর্বের মূল্য (অপশনাল)" class="w-full border p-2.5 rounded-lg">
                         </div>
                         <div class="grid grid-cols-2 gap-2">
@@ -95,7 +95,7 @@
                             <input type="url" id="pImage" oninput="previewAdminImage(this.value)" placeholder="Google Drive বা যেকোনো ছবির লিংক পেস্ট করুন" class="w-full border p-2.5 rounded-lg">
                             <div id="imgPreviewBox" class="hidden mt-2 flex items-center gap-3 bg-gray-50 p-2 rounded border">
                                 <img id="imgPreview" src="" class="w-14 h-14 object-cover rounded border">
-                                <span class="text-xs text-green-600 font-semibold">ছবিটি সঠিকভাবে লোড হয়েছে!</span>
+                                <span class="text-xs text-green-600 font-semibold">ছবিটি সঠিকভাবে লোড হয়েছে!</span>
                             </div>
                         </div>
 
@@ -108,7 +108,7 @@
                     <h3 class="font-bold text-lg border-b pb-2 mb-4">ব্যানার ও নোটিশ পরিবর্তন</h3>
                     <div class="space-y-3 text-sm">
                         <input type="text" id="setTopNotice" placeholder="উপরের নোটিশ বারের লেখা" class="w-full border p-2.5 rounded-lg">
-                        <input type="text" id="setBannerTitle" placeholder="মেইন ব্যানারের বড় শিরোনাম" class="w-full border p-2.5 rounded-lg">
+                        <input type="text" id="setBannerTitle" placeholder="মেইন ব্যানারের বড় শিরোনাম" class="w-full border p-2.5 rounded-lg">
                         <textarea id="setBannerSub" rows="2" placeholder="ব্যানারের ছোট বিবরণ" class="w-full border p-2.5 rounded-lg"></textarea>
                         <button onclick="saveStoreSettings()" class="w-full bg-gray-800 hover:bg-black text-white font-bold py-2.5 rounded-lg">সেটিংস আপডেট করুন</button>
                     </div>
@@ -140,16 +140,16 @@
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, setDoc, orderBy, query } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // ⚠️ আপনার Firebase Config এখানে পেস্ট করুন:
+        // Firebase Config
         const firebaseConfig = {
-  apiKey: "AIzaSyBoOGAVGE80OaKY2fdChBoV5747mm9pIr8",
-  authDomain: "ruhama-islamic-shop.firebaseapp.com",
-  projectId: "ruhama-islamic-shop",
-  storageBucket: "ruhama-islamic-shop.firebasestorage.app",
-  messagingSenderId: "856844457088",
-  appId: "1:856844457088:web:15f8c6ed17eca767514265",
-  measurementId: "G-8Y0GJ0PFZJ"
-};
+            apiKey: "AIzaSyBoOGAVGE80OaKY2fdChBoV5747mm9pIr8",
+            authDomain: "ruhama-islamic-shop.firebaseapp.com",
+            projectId: "ruhama-islamic-shop",
+            storageBucket: "ruhama-islamic-shop.firebasestorage.app",
+            messagingSenderId: "856844457088",
+            appId: "1:856844457088:web:15f8c6ed17eca767514265",
+            measurementId: "G-8Y0GJ0PFZJ"
+        };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -194,7 +194,7 @@
             const email = document.getElementById('adminEmail').value;
             const pass = document.getElementById('adminPass').value;
             try { await signInWithEmailAndPassword(auth, email, pass); }
-            catch (e) { alert("ইমেইল বা পাসওয়ার্ড ভুল হয়েছে!"); }
+            catch (e) { alert("ইমেইল বা পাসওয়ার্ড ভুল হয়েছে!"); }
         };
 
         window.logoutAdmin = () => signOut(auth);
@@ -212,7 +212,7 @@
             if (!name || !price || !image) return alert("পণ্যের নাম, মূল্য এবং ছবির লিংক দিন।");
 
             await addDoc(collection(db, "products"), { name, category, price, oldPrice, stock, badge, description, image });
-            alert("প্রোডাক্ট সফলভাবে যুক্ত হয়েছে!");
+            alert("প্রোডাক্ট সফলভাবে যুক্ত হয়েছে!");
             ['pName','pPrice','pOldPrice','pStock','pDesc','pImage'].forEach(id => document.getElementById(id).value = '');
             document.getElementById('imgPreviewBox').classList.add('hidden');
             loadAdminData();
@@ -230,12 +230,20 @@
             loadAdminData();
         };
 
+        // অর্ডার ডিলিট করার নতুন ফাংশন
+        window.deleteOrder = async function(id) {
+            if (confirm("আপনি কি নিশ্চিত যে এই অর্ডারটি স্থায়ীভাবে ডিলিট করতে চান?")) {
+                await deleteDoc(doc(db, "orders", id));
+                loadAdminData();
+            }
+        };
+
         window.saveStoreSettings = async function() {
             const topNotice = document.getElementById('setTopNotice').value.trim();
             const bannerTitle = document.getElementById('setBannerTitle').value.trim();
             const bannerSub = document.getElementById('setBannerSub').value.trim();
             await setDoc(doc(db, "settings", "store"), { topNotice, bannerTitle, bannerSub }, { merge: true });
-            alert("ওয়েবসাইটের ব্যানার ও নোটিশ আপডেট হয়েছে!");
+            alert("ওয়েবসাইটের ব্যানার ও নোটিশ আপডেট হয়েছে!");
         };
 
         window.printInvoice = function(orderJson) {
@@ -245,7 +253,7 @@
                 <div class="border-2 border-gray-800 p-6">
                     <div class="text-center border-b-2 pb-4 mb-4">
                         <h1 class="text-2xl font-bold">রুহামা ইসলামিক শপ</h1>
-                        <p class="text-xs">সমবায় সুপার মার্কেট, পৌরসভা রোড (শাহীন স্কুল সংলগ্ন), ধনবাড়ী, টাংগাইল।</p>
+                        <p class="text-xs">সমবায় সুপার মার্কেট, পৌরসভা রোড (শাহীন স্কুল সংলগ্ন), ধনবাড়ী, টাংগাইল।</p>
                         <p class="text-xs">মোবাইল: 01975 291 148, 01310 449 497</p>
                     </div>
                     <div class="flex justify-between text-sm mb-4">
@@ -319,14 +327,15 @@
                     <p class="text-xs text-blue-700">পেমেন্ট: ${o.paymentMethod} | TrxID: ${o.trxId}</p>
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                         <span class="text-xs font-bold px-2 py-0.5 rounded bg-yellow-200 text-yellow-800">${o.status}</span>
-                        <div class="flex gap-2">
-                            <button onclick="printInvoice('${encodedOrder}')" class="bg-gray-800 text-white px-2.5 py-1 rounded text-xs"><i class="fa-solid fa-print mr-1"></i>মেমো</button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="printInvoice('${encodedOrder}')" class="bg-gray-800 hover:bg-black text-white px-2.5 py-1 rounded text-xs"><i class="fa-solid fa-print mr-1"></i>মেমো</button>
                             <select onchange="updateOrderStatus('${docSnap.id}', this.value)" class="border rounded px-2 py-1 text-xs">
                                 <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
                                 <option value="Confirmed" ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
                                 <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
                                 <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
                             </select>
+                            <button onclick="deleteOrder('${docSnap.id}')" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded text-xs"><i class="fa-solid fa-trash mr-1"></i>ডিলিট</button>
                         </div>
                     </div>
                 </div>`;
