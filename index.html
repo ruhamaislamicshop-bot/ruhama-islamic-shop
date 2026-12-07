@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রুহামা ইসলামিক শপ | Ruhama Islamic Shop</title>
+    <meta name="description" content="দেশী বিদেশী আতর, টুপি, পাঞ্জাবি, পায়জামা, কটি, তসবিহ, জায়নামাজ, কাশ্মীরি রুমাল, পাগড়ী, নামাজী হিজাব খুচরা ও পাইকারি সুলভ মূল্যে পাওয়া যায়।">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f48721',
+                        secondary: '#041f1e',
+                        cream: '#FBF9F5',
+                    },
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FBF9F5; font-family: 'Hind Siliguri', sans-serif; padding-bottom: 65px; }
+        @media (min-width: 768px) { body { padding-bottom: 0; } }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Top Notice Bar (Dynamic from Admin) -->
+    <div class="bg-secondary text-white text-xs py-1.5 px-4 text-center">
+        <span id="siteTopNotice"><i class="fa-solid fa-truck-fast text-primary mr-1"></i> সারা বাংলাদেশে হোম ডেলিভারি | খুচরা ও পাইকারি অর্ডারে বিশেষ ছাড়! কল: 01975 291 148</span>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl text-secondary">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+                <a href="#" onclick="filterCategory('all')" class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 bg-secondary text-primary rounded-lg flex items-center justify-center font-bold text-xl border-2 border-primary">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg md:text-2xl font-bold text-red-700 leading-none">রুহামা ইসলামিক শপ</h1>
+                        <p class="text-[11px] text-gray-500 font-semibold tracking-wider">RUHAMA ISLAMIC SHOP</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Desktop Live Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-xl relative">
+                <input type="text" onkeyup="searchProducts(this.value)" placeholder="আতর, টুপি, পাঞ্জাবি, জায়নামাজ খুঁজুন..." class="w-full border border-gray-300 rounded-l-full py-2 px-5 focus:outline-none focus:border-primary text-sm">
+                <button class="bg-primary text-white px-6 rounded-r-full hover:bg-orange-600 transition">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <!-- Header Right Actions -->
+            <div class="flex items-center gap-4 md:gap-5">
+                <button onclick="toggleTrackModal()" class="flex flex-col items-center text-gray-700 hover:text-primary">
+                    <i class="fa-solid fa-location-crosshairs text-lg md:text-xl text-secondary"></i>
+                    <span class="text-[11px] md:text-xs font-semibold">অর্ডার ট্র্যাক</span>
+                </button>
+                <a href="https://wa.me/8801975291148" target="_blank" class="hidden lg:flex flex-col items-center text-gray-700 hover:text-green-600">
+                    <i class="fa-brands fa-whatsapp text-xl text-green-600"></i>
+                    <span class="text-xs font-semibold">হোয়াটসঅ্যাপ</span>
+                </a>
+                <a href="admin.html" class="hidden md:flex flex-col items-center text-gray-700 hover:text-primary">
+                    <i class="fa-regular fa-user text-xl"></i>
+                    <span class="text-xs font-semibold">অ্যাডমিন</span>
+                </a>
+                <!-- Cart Trigger -->
+                <button onclick="toggleCart()" class="relative flex flex-col items-center text-gray-700 hover:text-primary">
+                    <div class="relative">
+                        <i class="fa-solid fa-cart-shopping text-xl md:text-2xl text-secondary"></i>
+                        <span id="headerCartCount" class="absolute -top-2 -right-2.5 bg-primary text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </div>
+                    <span class="text-xs font-semibold hidden md:block mt-0.5">কার্ট</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden px-4 pb-2.5">
+            <div class="relative flex">
+                <input type="text" onkeyup="searchProducts(this.value)" placeholder="পণ্য খুঁজুন (যেমন: আতর, টুপি)..." class="w-full border border-gray-300 rounded-l-lg py-1.5 px-3 text-sm focus:outline-none focus:border-primary">
+                <button class="bg-primary text-white px-4 rounded-r-lg"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+
+        <!-- Category Navigation Bar -->
+        <nav class="bg-secondary text-white hidden md:block">
+            <div class="container mx-auto px-4">
+                <ul class="flex items-center space-x-6 text-sm font-medium py-2.5 overflow-x-auto hide-scrollbar">
+                    <li><button onclick="filterCategory('all')" class="hover:text-primary transition whitespace-nowrap">সকল পণ্য</button></li>
+                    <li><button onclick="filterCategory('আতর')" class="hover:text-primary transition whitespace-nowrap">দেশী-বিদেশী আতর</button></li>
+                    <li><button onclick="filterCategory('টুপি')" class="hover:text-primary transition whitespace-nowrap">টুপি</button></li>
+                    <li><button onclick="filterCategory('পাঞ্জাবি ও পায়জামা')" class="hover:text-primary transition whitespace-nowrap">পাঞ্জাবি ও পায়জামা</button></li>
+                    <li><button onclick="filterCategory('কটি ও পাগড়ী')" class="hover:text-primary transition whitespace-nowrap">কটি ও পাগড়ী</button></li>
+                    <li><button onclick="filterCategory('জায়নামাজ ও তসবিহ')" class="hover:text-primary transition whitespace-nowrap">জায়নামাজ ও তসবিহ</button></li>
+                    <li><button onclick="filterCategory('কাশ্মীরি রুমাল')" class="hover:text-primary transition whitespace-nowrap">কাশ্মীরি রুমাল</button></li>
+                    <li><button onclick="filterCategory('নামাজী হিজাব')" class="hover:text-primary transition whitespace-nowrap">নামাজী হিজাব</button></li>
+                    <li><button onclick="filterCategory('কম্বো অফার')" class="text-primary font-bold hover:text-white transition whitespace-nowrap"><i class="fa-solid fa-gift mr-1"></i>কম্বো অফার</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-4 space-y-8">
+
+        <!-- Hero Banner Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-gradient-to-r from-secondary via-emerald-950 to-secondary rounded-xl p-6 md:p-10 text-white flex flex-col justify-center relative overflow-hidden shadow">
+                <span class="bg-primary/20 text-orange-300 border border-orange-400/30 text-xs font-semibold px-3 py-1 rounded-full w-fit mb-3">সুন্নাহ ও ইসলামিক লাইফস্টাইল</span>
+                <h2 id="heroBannerTitle" class="text-2xl md:text-4xl font-bold leading-snug mb-2">খাঁটি দেশী-বিদেশী আতর ও প্রিমিয়াম ইসলামিক সামগ্রী</h2>
+                <p id="heroBannerSub" class="text-gray-300 text-sm md:text-base mb-5 max-w-lg">রুহামা ইসলামিক শপে পাচ্ছেন ১০০% অরিজিনাল আতর, টুপি, পাঞ্জাবি, জায়নামাজ ও হিজাব খুচরা এবং পাইকারি সুলভ মূল্যে।</p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#productsSection" class="bg-primary hover:bg-orange-600 text-white font-semibold px-6 py-2.5 rounded-lg transition shadow">এখনই অর্ডার করুন</a>
+                    <a href="https://wa.me/8801975291148?text=আসসালামু আলাইকুম, আমি পাইকারি পণ্য সম্পর্কে জানতে চাই।" target="_blank" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-lg transition border border-white/20"><i class="fa-brands fa-whatsapp mr-1 text-green-400"></i> পাইকারি যোগাযোগ</a>
+                </div>
+            </div>
+            <!-- Side Promo Card -->
+            <div class="bg-orange-50 border border-orange-200 rounded-xl p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-200/60 px-2.5 py-1 rounded">বিশেষ কম্বো প্যাক</span>
+                    <h3 class="text-xl font-bold text-secondary mt-3">জুম্মা ও হাদিয়া স্পেশাল কম্বো!</h3>
+                    <p class="text-sm text-gray-600 mt-1">প্রিমিয়াম আতর, তুর্কি জায়নামাজ, ডিজিটাল তসবিহ ও টুপি একসাথে আকর্ষণীয় ছাড়ে।</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-orange-200/70 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500">পরিচালক</p>
+                        <p class="font-bold text-secondary text-sm">মুফতি রাকিব বিন খলিল</p>
+                    </div>
+                    <button onclick="filterCategory('কম্বো অফার')" class="bg-secondary text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-primary transition">কম্বো দেখুন</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <section>
+            <h3 class="text-lg md:text-xl font-bold text-secondary mb-4 border-b pb-2">ক্যাটাগরি সমূহ</h3>
+            <div class="grid grid-cols-4 md:grid-cols-8 gap-2.5 md:gap-4 text-center">
+                <div onclick="filterCategory('আতর')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                    <p class="text-xs md:text-sm font-semibold">আতর</p>
+                </div>
+                <div onclick="filterCategory('টুপি')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-hat-cowboy"></i></div>
+                    <p class="text-xs md:text-sm font-semibold">টুপি</p>
+                </div>
+                <div onclick="filterCategory('পাঞ্জাবি ও পায়জামা')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-shirt"></i></div>
+                    <p class="text-xs md:text-sm font-semibold">পাঞ্জাবি</p>
+                </div>
+                <div onclick="filterCategory('কটি ও পাগড়ী')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-vest"></i></div>
+                    <p class="text-xs md:text-sm font-semibold">কটি ও পাগড়ী</p>
+                </div>
+                <div onclick="filterCategory('জায়নামাজ ও তসবিহ')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-kaaba"></i></div>
+                    <p class="text-xs md:text-sm font-semibold">জায়নামাজ</p>
+                </div>
+                <div onclick="filterCategory('জায়নামাজ ও তসবিহ')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-dharmachakra"></i></div>
+                    <p class="text-xs md:text-sm font-semibold">তসবিহ</p>
+                </div>
+                <div onclick="filterCategory('কাশ্মীরি রুমাল')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-scarf"></i></div>
+                    <p class="text-xs md:text-sm font-semibold">কাশ্মীরি রুমাল</p>
+                </div>
+                <div onclick="filterCategory('নামাজী হিজাব')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2"><i class="fa-solid fa-person-dress"></i></div>
+                    <p class="text-xs md:text-sm font-semibold">নামাজী হিজাব</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Products Section -->
+        <section id="productsSection">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 mb-5">
+                <h3 id="sectionTitle" class="text-xl md:text-2xl font-bold text-secondary">সকল পণ্য (All Products)</h3>
+                <button onclick="filterCategory('all')" class="text-sm text-primary font-semibold hover:underline">সব দেখুন <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="text-center py-12">
+                <i class="fa-solid fa-spinner fa-spin text-3xl text-primary"></i>
+                <p class="text-sm text-gray-500 mt-2">পণ্য লোড হচ্ছে...</p>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5"></div>
+        </section>
+
+        <!-- Trust Badges -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+            <div class="bg-white p-4 rounded-xl border flex flex-col items-center">
+                <i class="fa-solid fa-certificate text-2xl text-primary mb-1.5"></i>
+                <h5 class="font-bold text-sm text-secondary">১০০% অরিজিনাল পণ্য</h5>
+                <p class="text-xs text-gray-500">মানসম্মত ও বিশ্বস্ত কালেকশন</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border flex flex-col items-center">
+                <i class="fa-solid fa-truck-fast text-2xl text-primary mb-1.5"></i>
+                <h5 class="font-bold text-sm text-secondary">দ্রুত হোম ডেলিভারি</h5>
+                <p class="text-xs text-gray-500">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border flex flex-col items-center">
+                <i class="fa-solid fa-boxes-stacked text-2xl text-primary mb-1.5"></i>
+                <h5 class="font-bold text-sm text-secondary">খুচরা ও পাইকারি</h5>
+                <p class="text-xs text-gray-500">দোকান ও মাদ্রাসার জন্য বিশেষ রেট</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border flex flex-col items-center">
+                <i class="fa-solid fa-headset text-2xl text-primary mb-1.5"></i>
+                <h5 class="font-bold text-sm text-secondary">সরাসরি সাপোর্ট</h5>
+                <p class="text-xs text-gray-500">যেকোনো প্রয়োজনে কল বা হোয়াটসঅ্যাপ</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Exact Info from Visiting Card) -->
+    <footer class="bg-white border-t mt-10 pt-10 pb-6 text-sm text-gray-600">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-2">
+                <h4 class="text-xl font-bold text-red-700 mb-1">রুহামা ইসলামিক শপ</h4>
+                <p class="text-xs font-semibold text-secondary mb-3">পরিচালক: মুফতি রাকিব বিন খলিল</p>
+                <p class="mb-4 text-gray-600 leading-relaxed">এখানে আপনার পছন্দ মতো দেশী বিদেশী আতর, টুপি, পাঞ্জাবি, পায়জামা, কটি, তসবিহ, জায়নামাজ, কাশ্মীরি রুমাল, পাগড়ী, নামাজী হিজাব ইত্যাদি ইসলামিক সকল প্রোডাক্ট খুচরা ও পাইকারি সুলভ মূল্যে পাওয়া যায়।</p>
+                <div class="space-y-1.5 text-gray-700">
+                    <p><i class="fa-solid fa-location-dot text-primary w-5"></i> সমবায় সুপার মার্কেট, পৌরসভা রোড (শাহীন স্কুল সংলগ্ন), ধনবাড়ী, টাংগাইল।</p>
+                    <p><i class="fa-solid fa-phone text-primary w-5"></i> 01975 291 148 | পার্সোনাল: 01310 449 497 | এজেন্ট: 01607 655 970</p>
+                    <p><i class="fa-solid fa-envelope text-primary w-5"></i> rakibmahmud82462@gmail.com</p>
+                    <p><i class="fa-brands fa-facebook text-blue-600 w-5"></i> Ruhama Islamic Shop</p>
+                </div>
+            </div>
+
+            <div>
+                <h5 class="font-bold text-secondary mb-3 text-base">ক্যাটাগরি</h5>
+                <ul class="space-y-2">
+                    <li><button onclick="filterCategory('আতর')" class="hover:text-primary">দেশী-বিদেশী আতর</button></li>
+                    <li><button onclick="filterCategory('টুপি')" class="hover:text-primary">টুপি ও পাগড়ী</button></li>
+                    <li><button onclick="filterCategory('পাঞ্জাবি ও পায়জামা')" class="hover:text-primary">পাঞ্জাবি ও পায়জামা</button></li>
+                    <li><button onclick="filterCategory('জায়নামাজ ও তসবিহ')" class="hover:text-primary">জায়নামাজ ও তসবিহ</button></li>
+                    <li><button onclick="filterCategory('নামাজী হিজাব')" class="hover:text-primary">নামাজী হিজাব</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-bold text-secondary mb-3 text-base">পেমেন্ট মাধ্যম</h5>
+                <p class="text-xs mb-1">বিকাশ / নগদ / রকেট পার্সোনাল:</p>
+                <p class="font-bold text-secondary bg-orange-50 border border-orange-200 px-3 py-1.5 rounded mb-2">01310 449 497</p>
+                <p class="text-xs mb-1">নগদ এজেন্ট:</p>
+                <p class="font-bold text-secondary bg-orange-50 border border-orange-200 px-3 py-1.5 rounded">01607 655 970</p>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 border-t mt-8 pt-4 text-center text-xs text-gray-500">
+            © 2026 রুহামা ইসলামিক শপ (Ruhama Islamic Shop) | সর্বস্বত্ব সংরক্ষিত।
+        </div>
+    </footer>
+
+    <!-- Sticky Bottom Navigation for Mobile -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg flex justify-around items-center py-2 z-40 text-xs">
+        <button onclick="filterCategory('all')" class="flex flex-col items-center text-primary font-semibold">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span>হোম</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="flex flex-col items-center text-gray-600">
+            <i class="fa-solid fa-layer-group text-lg"></i>
+            <span>ক্যাটাগরি</span>
+        </button>
+        <button onclick="toggleCart()" class="flex flex-col items-center text-gray-600 relative">
+            <i class="fa-solid fa-bag-shopping text-lg text-secondary"></i>
+            <span id="mobileCartCount" class="absolute -top-1.5 right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            <span>কার্ট</span>
+        </button>
+        <button onclick="toggleTrackModal()" class="flex flex-col items-center text-gray-600">
+            <i class="fa-solid fa-truck text-lg"></i>
+            <span>ট্র্যাক</span>
+        </button>
+    </div>
+
+    <!-- Mobile Category Drawer -->
+    <div id="mobileMenuDrawer" class="fixed inset-0 bg-black/50 z-50 hidden">
+        <div class="bg-white w-72 h-full p-5 overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <span class="font-bold text-lg text-secondary">ক্যাটাগরি মেনু</span>
+                <button onclick="toggleMobileMenu()" class="text-xl text-red-500"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <ul class="space-y-3 text-sm font-medium">
+                <li><button onclick="filterCategory('all'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">সকল পণ্য</button></li>
+                <li><button onclick="filterCategory('আতর'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">দেশী-বিদেশী আতর</button></li>
+                <li><button onclick="filterCategory('টুপি'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">টুপি</button></li>
+                <li><button onclick="filterCategory('পাঞ্জাবি ও পায়জামা'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">পাঞ্জাবি ও পায়জামা</button></li>
+                <li><button onclick="filterCategory('কটি ও পাগড়ী'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">কটি ও পাগড়ী</button></li>
+                <li><button onclick="filterCategory('জায়নামাজ ও তসবিহ'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">জায়নামাজ ও তসবিহ</button></li>
+                <li><button onclick="filterCategory('কাশ্মীরি রুমাল'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">কাশ্মীরি রুমাল</button></li>
+                <li><button onclick="filterCategory('নামাজী হিজাব'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">নামাজী হিজাব</button></li>
+                <li><button onclick="filterCategory('কম্বো অফার'); toggleMobileMenu()" class="w-full text-left py-1.5 text-primary font-bold">কম্বো অফার</button></li>
+            </ul>
+            <div class="mt-6">
+                <a href="admin.html" class="block text-center bg-secondary text-white py-2 rounded-lg text-sm font-semibold">অ্যাডমিন প্যানেল লগইন</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl relative animate-fade-in">
+            <button onclick="closeProductModal()" class="absolute top-3 right-3 w-8 h-8 bg-gray-100 hover:bg-red-500 hover:text-white rounded-full flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modalBody" class="p-5"></div>
+        </div>
+    </div>
+
+    <!-- Order Tracking Modal -->
+    <div id="trackModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="toggleTrackModal()" class="absolute top-3 right-3 w-8 h-8 bg-gray-100 hover:bg-red-500 hover:text-white rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-xl font-bold text-secondary mb-1"><i class="fa-solid fa-truck-fast text-primary mr-2"></i>অর্ডার ট্র্যাক করুন</h3>
+            <p class="text-xs text-gray-500 mb-4">অর্ডার করার সময় যে মোবাইল নম্বর দিয়েছিলেন সেটি লিখুন:</p>
+            <div class="flex gap-2 mb-4">
+                <input type="tel" id="trackPhoneInput" placeholder="017XXXXXXXX" class="flex-1 border rounded-lg px-3 py-2 text-sm">
+                <button onclick="trackOrder()" class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm">খুঁজুন</button>
+            </div>
+            <div id="trackResult" class="space-y-2 max-h-64 overflow-y-auto text-sm"></div>
+        </div>
+    </div>
+
+    <!-- Offcanvas Sidebar Cart & Checkout Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 bg-black/50 z-50 hidden justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col justify-between overflow-y-auto">
+            <div class="p-4 bg-secondary text-white flex justify-between items-center sticky top-0 z-10">
+                <h4 class="font-bold text-lg"><i class="fa-solid fa-cart-shopping text-primary mr-2"></i>আপনার শপিং কার্ট</h4>
+                <button onclick="toggleCart()" class="text-white hover:text-primary text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="p-4 flex-1 space-y-4">
+                <div id="cartItemsList" class="space-y-3"></div>
+
+                <!-- Checkout Form -->
+                <div id="checkoutSection" class="hidden border-t pt-4 space-y-3">
+                    <div class="flex justify-between font-bold text-base bg-orange-50 p-3 rounded-lg border border-orange-200">
+                        <span>সর্বমোট বিল:</span>
+                        <span id="cartTotalAmount" class="text-primary">৳০</span>
+                    </div>
+
+                    <h5 class="font-bold text-secondary text-sm pt-2">অর্ডার কনফার্ম করতে নিচের তথ্য দিন:</h5>
+                    <input type="text" id="custName" placeholder="আপনার সম্পূর্ণ নাম *" class="w-full border rounded-lg p-2.5 text-sm" required>
+                    <input type="tel" id="custPhone" placeholder="মোবাইল নম্বর (যেমন: 017XXXXXXXX) *" class="w-full border rounded-lg p-2.5 text-sm" required>
+                    <textarea id="custAddress" rows="2" placeholder="সম্পূর্ণ ঠিকানা (গ্রাম/রোড, থানা, জেলা) *" class="w-full border rounded-lg p-2.5 text-sm" required></textarea>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">ডেলিভারি এলাকা:</label>
+                        <select id="deliveryCharge" onchange="renderCart()" class="w-full border rounded-lg p-2.5 text-sm">
+                            <option value="60">ধনবাড়ী / টাংগাইল জেলার ভেতরে (ডেলিভারি চার্জ ৳৬০)</option>
+                            <option value="120">সারা বাংলাদেশ (ডেলিভারি চার্জ ৳১২০)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">পেমেন্ট মেথড:</label>
+                        <select id="paymentMethod" onchange="toggleTrxInput()" class="w-full border rounded-lg p-2.5 text-sm">
+                            <option value="Cash On Delivery">ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা)</option>
+                            <option value="bKash/Nagad Personal (01310449497)">বিকাশ / নগদ / রকেট পার্সোনাল (01310 449 497)</option>
+                            <option value="Nagad Agent (01607655970)">নগদ এজেন্ট (01607 655 970)</option>
+                        </select>
+                    </div>
+
+                    <div id="trxBox" class="hidden bg-gray-50 p-3 rounded-lg border space-y-2">
+                        <p class="text-xs text-gray-600">উপরের নম্বরে টাকা পাঠিয়ে নিচে Transaction ID বা যে নম্বর থেকে টাকা পাঠিয়েছেন তা লিখুন:</p>
+                        <input type="text" id="trxId" placeholder="TrxID অথবা প্রেরক নম্বর" class="w-full border rounded p-2 text-sm">
+                    </div>
+
+                    <button onclick="submitOrder()" id="orderSubmitBtn" class="w-full bg-primary hover:bg-orange-600 text-white font-bold py-3 rounded-lg shadow transition">অর্ডার কনফার্ম করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, getDoc, doc, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // ⚠️ আপনার Firebase Config এখানে পেস্ট করুন:
+        const firebaseConfig = {
+  apiKey: "AIzaSyBoOGAVGE80OaKY2fdChBoV5747mm9pIr8",
+  authDomain: "ruhama-islamic-shop.firebaseapp.com",
+  projectId: "ruhama-islamic-shop",
+  storageBucket: "ruhama-islamic-shop.firebasestorage.app",
+  messagingSenderId: "856844457088",
+  appId: "1:856844457088:web:15f8c6ed17eca767514265",
+  measurementId: "G-8Y0GJ0PFZJ"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let allProducts = [];
+        let cart = JSON.parse(localStorage.getItem('ruhama_cart')) || [];
+
+        // Google Drive ও যেকোনো লিংক কনভার্টার
+        window.formatImageUrl = function(url) {
+            if (!url) return 'https://placehold.co/400x400?text=Ruhama+Shop';
+            if (url.includes('drive.google.com')) {
+                const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+                if (match && match[1]) {
+                    return `https://lh3.googleusercontent.com/d/${match[1]}`;
+                }
+            }
+            return url;
+        };
+
+        // Load Dynamic Store Settings (Banner & Notice)
+        async function loadStoreSettings() {
+            try {
+                const snap = await getDoc(doc(db, "settings", "store"));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.topNotice) document.getElementById('siteTopNotice').innerText = data.topNotice;
+                    if (data.bannerTitle) document.getElementById('heroBannerTitle').innerText = data.bannerTitle;
+                    if (data.bannerSub) document.getElementById('heroBannerSub').innerText = data.bannerSub;
+                }
+            } catch (e) {}
+        }
+
+        // Fetch Products
+        async function loadProducts() {
+            const spinner = document.getElementById('loadingSpinner');
+            try {
+                const querySnapshot = await getDocs(collection(db, "products"));
+                allProducts = [];
+                querySnapshot.forEach((doc) => {
+                    allProducts.push({ id: doc.id, ...doc.data() });
+                });
+                spinner.classList.add('hidden');
+                displayProducts(allProducts);
+            } catch (error) {
+                spinner.innerHTML = `<p class="text-red-500">ডাটাবেস কানেকশন চেক করুন।</p>`;
+            }
+        }
+
+        // Display Products
+        window.displayProducts = function(products) {
+            const grid = document.getElementById('productGrid');
+            if (products.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-8">এই ক্যাটাগরিতে এখনো কোনো পণ্য যুক্ত করা হয়নি।</p>`;
+                return;
+            }
+            grid.innerHTML = products.map(p => {
+                const imgSrc = formatImageUrl(p.image);
+                const discount = p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+                return `
+                <div class="bg-white border border-gray-200 rounded-lg p-2.5 flex flex-col justify-between hover:shadow-md transition relative">
+                    ${discount > 0 ? `<span class="absolute top-2 left-2 z-10 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Save ${discount}%</span>` : ''}
+                    ${p.badge ? `<span class="absolute top-2 right-2 z-10 bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded">${p.badge}</span>` : ''}
+                    
+                    <div onclick="openProductModal('${p.id}')" class="aspect-square overflow-hidden rounded-md bg-gray-100 mb-2.5 cursor-pointer">
+                        <img src="${imgSrc}" onerror="this.src='https://placehold.co/400x400?text=Ruhama+Shop'" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                    
+                    <div>
+                        <span class="text-[11px] text-gray-400">${p.category}</span>
+                        <h4 onclick="openProductModal('${p.id}')" class="font-semibold text-sm text-gray-800 line-clamp-2 leading-snug mb-1.5 cursor-pointer hover:text-primary">${p.name}</h4>
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="text-primary font-bold text-base">৳${p.price}</span>
+                            ${p.oldPrice ? `<del class="text-gray-400 text-xs">৳${p.oldPrice}</del>` : ''}
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart('${p.id}')" ${p.stock <= 0 ? 'disabled' : ''} class="w-full ${p.stock <= 0 ? 'bg-gray-300 cursor-not-allowed' : 'bg-primary hover:bg-secondary'} text-white text-xs font-bold py-2 rounded transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-cart-plus"></i> ${p.stock <= 0 ? 'স্টক আউট' : 'Add To Cart'}
+                    </button>
+                </div>`;
+            }).join('');
+        };
+
+        // Product Quick View Modal
+        window.openProductModal = function(id) {
+            const p = allProducts.find(item => item.id === id);
+            if (!p) return;
+            const imgSrc = formatImageUrl(p.image);
+            const waText = encodeURIComponent(`আসসালামু আলাইকুম, আমি "${p.name}" (মূল্য: ৳${p.price}) পণ্যটি অর্ডার করতে চাই।`);
+            
+            document.getElementById('modalBody').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                    <img src="${imgSrc}" onerror="this.src='https://placehold.co/400x400?text=Ruhama+Shop'" class="w-full rounded-xl border object-cover aspect-square">
+                    <div class="space-y-2.5">
+                        <span class="text-xs bg-orange-100 text-primary font-bold px-2 py-0.5 rounded">${p.category}</span>
+                        <h3 class="text-xl font-bold text-secondary">${p.name}</h3>
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-bold text-primary">৳${p.price}</span>
+                            ${p.oldPrice ? `<del class="text-gray-400 text-sm">৳${p.oldPrice}</del>` : ''}
+                        </div>
+                        <p class="text-xs font-semibold ${p.stock > 0 ? 'text-green-600' : 'text-red-600'}">
+                            ${p.stock > 0 ? `স্টকে আছে (${p.stock} টি)` : 'স্টক শেষ'}
+                        </p>
+                        <p class="text-xs text-gray-600 leading-relaxed">${p.description || '১০০% অরিজিনাল ও মানসম্মত ইসলামিক প্রোডাক্ট। খুচরা ও পাইকারি অর্ডারের জন্য যোগাযোগ করুন।'}</p>
+                        <div class="pt-2 space-y-2">
+                            <button onclick="addToCart('${p.id}'); closeProductModal()" ${p.stock <= 0 ? 'disabled' : ''} class="w-full bg-primary hover:bg-secondary text-white font-bold py-2.5 rounded-lg text-sm">কার্টে যোগ করুন</button>
+                            <a href="https://wa.me/8801975291148?text=${waText}" target="_blank" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-lg text-sm flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp-এ সরাসরি অর্ডার
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeProductModal = function() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // Order Tracking
+        window.toggleTrackModal = function() {
+            const modal = document.getElementById('trackModal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        };
+
+        window.trackOrder = async function() {
+            const phone = document.getElementById('trackPhoneInput').value.trim();
+            const resBox = document.getElementById('trackResult');
+            if (!phone) return alert("মোবাইল নম্বর লিখুন");
+            resBox.innerHTML = `<p class="text-center text-gray-500">তথ্য খোঁজা হচ্ছে...</p>`;
+            
+            const q = query(collection(db, "orders"), where("customerPhone", "==", phone));
+            const snap = await getDocs(q);
+            if (snap.empty) {
+                resBox.innerHTML = `<p class="text-center text-red-500 py-4">এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।</p>`;
+                return;
+            }
+            resBox.innerHTML = '';
+            snap.forEach(docSnap => {
+                const o = docSnap.data();
+                const items = o.items.map(i => `${i.name} (${i.qty}টি)`).join(', ');
+                resBox.innerHTML += `
+                <div class="border p-3 rounded-lg bg-gray-50">
+                    <div class="flex justify-between font-bold">
+                        <span>বিল: ৳${o.totalAmount}</span>
+                        <span class="px-2 py-0.5 rounded text-xs bg-orange-100 text-primary">${o.status}</span>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1">পণ্য: ${items}</p>
+                </div>`;
+            });
+        };
+
+        window.filterCategory = function(cat) {
+            document.getElementById('sectionTitle').innerText = cat === 'all' ? 'সকল পণ্য (All Products)' : cat;
+            displayProducts(cat === 'all' ? allProducts : allProducts.filter(p => p.category === cat));
+        };
+
+        window.searchProducts = function(query) {
+            const q = query.toLowerCase().trim();
+            displayProducts(allProducts.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+        };
+
+        window.addToCart = function(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) existing.qty += 1;
+            else cart.push({ id: product.id, name: product.name, price: Number(product.price), image: formatImageUrl(product.image), qty: 1 });
+            saveCart();
+            toggleCart(true);
+        };
+
+        window.updateQty = function(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart();
+        };
+
+        function saveCart() {
+            localStorage.setItem('ruhama_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        window.renderCart = function() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('headerCartCount').innerText = totalItems;
+            document.getElementById('mobileCartCount').innerText = totalItems;
+
+            const list = document.getElementById('cartItemsList');
+            const checkout = document.getElementById('checkoutSection');
+
+            if (cart.length === 0) {
+                list.innerHTML = `<p class="text-center text-gray-500 py-8">আপনার কার্টে কোনো পণ্য নেই!</p>`;
+                checkout.classList.add('hidden');
+                return;
+            }
+
+            checkout.classList.remove('hidden');
+            let subtotal = 0;
+
+            list.innerHTML = cart.map((item, idx) => {
+                subtotal += item.price * item.qty;
+                return `
+                <div class="flex items-center justify-between gap-3 border-b pb-2.5">
+                    <img src="${item.image}" class="w-12 h-12 rounded object-cover border">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold truncate">${item.name}</p>
+                        <p class="text-xs text-primary font-semibold">৳${item.price} × ${item.qty}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 bg-gray-200 rounded text-xs font-bold">-</button>
+                        <span class="text-xs font-bold px-1">${item.qty}</span>
+                        <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 bg-gray-200 rounded text-xs font-bold">+</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const delivery = Number(document.getElementById('deliveryCharge').value);
+            document.getElementById('cartTotalAmount').innerText = `৳${subtotal + delivery}`;
+        };
+
+        window.toggleCart = function(forceOpen = false) {
+            const drawer = document.getElementById('cartDrawer');
+            if (forceOpen) { drawer.classList.remove('hidden'); drawer.classList.add('flex'); }
+            else { drawer.classList.toggle('hidden'); drawer.classList.toggle('flex'); }
+        };
+
+        window.toggleMobileMenu = () => document.getElementById('mobileMenuDrawer').classList.toggle('hidden');
+
+        window.toggleTrxInput = function() {
+            const method = document.getElementById('paymentMethod').value;
+            document.getElementById('trxBox').classList.toggle('hidden', method === 'Cash On Delivery');
+        };
+
+        window.submitOrder = async function() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const delivery = Number(document.getElementById('deliveryCharge').value);
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const trxId = document.getElementById('trxId').value.trim();
+
+            if (!name || !phone || !address) return alert("দয়া করে নাম, মোবাইল নম্বর এবং ঠিকানা লিখুন।");
+
+            const btn = document.getElementById('orderSubmitBtn');
+            btn.disabled = true;
+            btn.innerText = "অর্ডার প্রসেস হচ্ছে...";
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            try {
+                await addDoc(collection(db, "orders"), {
+                    customerName: name, customerPhone: phone, customerAddress: address,
+                    items: cart, subtotal, deliveryCharge: delivery, totalAmount: subtotal + delivery,
+                    paymentMethod, trxId: trxId || 'N/A', status: 'Pending', createdAt: serverTimestamp()
+                });
+                alert("আলহামদুলিল্লাহ! আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।");
+                cart = []; saveCart(); toggleCart();
+            } catch (err) {
+                alert("অর্ডার সাবমিট করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+            } finally {
+                btn.disabled = false; btn.innerText = "অর্ডার কনফার্ম করুন";
+            }
+        };
+
+        loadStoreSettings();
+        loadProducts();
+        renderCart();
+    </script>
+</body>
+</html>
