@@ -117,12 +117,36 @@
                     </div>
                 </div>
 
-                <!-- Dynamic Category Management -->
+                <!-- Dynamic Category Management (Add, Edit & Emoji) -->
                 <div class="bg-white p-5 rounded-xl shadow">
-                    <h3 class="font-bold text-lg border-b pb-2 mb-3">ক্যাটাগরি যোগ ও ডিলিট</h3>
-                    <div class="flex gap-2 mb-3 text-sm">
-                        <input type="text" id="newCatName" placeholder="নতুন ক্যাটাগরির নাম লিখুন..." class="flex-1 border p-2 rounded-lg">
-                        <button onclick="addCategory()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-3 py-2 rounded-lg">যোগ করুন</button>
+                    <div class="flex justify-between items-center border-b pb-2 mb-3">
+                        <h3 id="catFormHeading" class="font-bold text-lg">ক্যাটাগরি যোগ, এডিট ও ডিলিট</h3>
+                        <button id="cancelCatEditBtn" onclick="resetCategoryForm()" class="hidden text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded font-bold">বাতিল</button>
+                    </div>
+                    <input type="hidden" id="editCatIndex" value="-1">
+                    
+                    <div class="space-y-2 mb-3 text-sm">
+                        <div class="flex gap-2">
+                            <input type="text" id="newCatIcon" value="🏷️" placeholder="ইমোজি" title="ইমোজি বা লোগো দিন" class="w-16 text-center text-lg border p-2 rounded-lg bg-orange-50/40">
+                            <input type="text" id="newCatName" placeholder="ক্যাটাগরির নাম লিখুন..." class="flex-1 border p-2 rounded-lg">
+                            <button id="saveCatBtn" onclick="saveCategory()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-3.5 py-2 rounded-lg">যোগ করুন</button>
+                        </div>
+                        <!-- Quick Emoji Picker -->
+                        <div class="flex flex-wrap items-center gap-1 text-base bg-gray-50 p-1.5 rounded border">
+                            <span class="text-[11px] text-gray-500 mr-1">ইমোজি বাছুন:</span>
+                            <button type="button" onclick="pickCatEmoji('🧴')" class="hover:bg-white px-1 rounded">🧴</button>
+                            <button type="button" onclick="pickCatEmoji('🧪')" class="hover:bg-white px-1 rounded">🧪</button>
+                            <button type="button" onclick="pickCatEmoji('🧢')" class="hover:bg-white px-1 rounded">🧢</button>
+                            <button type="button" onclick="pickCatEmoji('👕')" class="hover:bg-white px-1 rounded">👕</button>
+                            <button type="button" onclick="pickCatEmoji('🧥')" class="hover:bg-white px-1 rounded">🧥</button>
+                            <button type="button" onclick="pickCatEmoji('👳')" class="hover:bg-white px-1 rounded">👳</button>
+                            <button type="button" onclick="pickCatEmoji('🕌')" class="hover:bg-white px-1 rounded">🕌</button>
+                            <button type="button" onclick="pickCatEmoji('📿')" class="hover:bg-white px-1 rounded">📿</button>
+                            <button type="button" onclick="pickCatEmoji('🧣')" class="hover:bg-white px-1 rounded">🧣</button>
+                            <button type="button" onclick="pickCatEmoji('🎁')" class="hover:bg-white px-1 rounded">🎁</button>
+                            <button type="button" onclick="pickCatEmoji('📖')" class="hover:bg-white px-1 rounded">📖</button>
+                            <button type="button" onclick="pickCatEmoji('🌿')" class="hover:bg-white px-1 rounded">🌿</button>
+                        </div>
                     </div>
                     <div id="categoryListAdmin" class="flex flex-wrap gap-2 text-xs"></div>
                 </div>
@@ -219,19 +243,32 @@
         const db = getFirestore(app);
 
         const DEFAULT_CATEGORIES = [
-            "দেশী আতর",
-            "বিদেশী আতর",
-            "টুপি",
-            "টি-শার্ট",
-            "পাঞ্জাবি ও পায়জামা",
-            "কটি ও পাগড়ী",
-            "জায়নামাজ ও তসবিহ",
-            "কাশ্মীরি রুমাল",
-            "কম্বো অফার"
+            { name: "দেশী আতর", icon: "🧴" },
+            { name: "বিদেশী আতর", icon: "🧪" },
+            { name: "টুপি", icon: "🧢" },
+            { name: "টি-শার্ট", icon: "👕" },
+            { name: "পাঞ্জাবি ও পায়জামা", icon: "🧥" },
+            { name: "কটি ও পাগড়ী", icon: "👳" },
+            { name: "জায়নামাজ ও তসবিহ", icon: "🕌" },
+            { name: "কাশ্মীরি রুমাল", icon: "🧣" },
+            { name: "কম্বো অফার", icon: "🎁" }
         ];
+
+        const ICON_MAP = {
+            "দেশী আতর": "🧴", "বিদেশী আতর": "🧪", "টুপি": "🧢", "টি-শার্ট": "👕",
+            "পাঞ্জাবি ও পায়জামা": "🧥", "কটি ও পাগড়ী": "👳", "জায়নামাজ ও তসবিহ": "🕌",
+            "কাশ্মীরি রুমাল": "🧣", "কম্বো অফার": "🎁"
+        };
 
         let currentCategories = [...DEFAULT_CATEGORIES];
         let allAdminProducts = [];
+
+        function normalizeCategoryItem(item) {
+            if (typeof item === 'string') {
+                return { name: item, icon: ICON_MAP[item] || '🏷️' };
+            }
+            return { name: item.name, icon: item.icon || ICON_MAP[item.name] || '🏷️' };
+        }
 
         window.formatImageUrl = function(url) {
             if (!url) return '';
@@ -298,12 +335,16 @@
 
         window.logoutAdmin = () => signOut(auth);
 
-        // Category Management
+        // Category Management (Add, Edit with Emoji & Delete)
+        window.pickCatEmoji = function(emoji) {
+            document.getElementById('newCatIcon').value = emoji;
+        };
+
         async function loadCategories() {
             try {
                 const snap = await getDoc(doc(db, "settings", "categories"));
                 if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length > 0) {
-                    currentCategories = snap.data().list;
+                    currentCategories = snap.data().list.map(normalizeCategoryItem);
                 } else {
                     currentCategories = [...DEFAULT_CATEGORIES];
                     await setDoc(doc(db, "settings", "categories"), { list: currentCategories });
@@ -317,34 +358,80 @@
         function renderCategoryControls() {
             const select = document.getElementById('pCategory');
             const prevVal = select.value;
-            select.innerHTML = currentCategories.map(c => `<option value="${c}">${c}</option>`).join('');
-            if (currentCategories.includes(prevVal)) select.value = prevVal;
+            select.innerHTML = currentCategories.map(c => `<option value="${c.name}">${c.icon} ${c.name}</option>`).join('');
+            if (currentCategories.some(c => c.name === prevVal)) select.value = prevVal;
 
             const listDiv = document.getElementById('categoryListAdmin');
             listDiv.innerHTML = currentCategories.map((c, idx) => `
                 <span class="inline-flex items-center gap-1.5 bg-gray-100 border px-2.5 py-1 rounded-full font-semibold">
-                    ${c}
-                    <button onclick="deleteCategory(${idx})" class="text-red-600 hover:text-red-800 font-bold ml-1" title="ডিলিট">×</button>
+                    <span>${c.icon}</span>
+                    <span>${c.name}</span>
+                    <button onclick="startEditCategory(${idx})" class="text-blue-600 hover:text-blue-800 ml-1" title="এডিট"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                    <button onclick="deleteCategory(${idx})" class="text-red-600 hover:text-red-800 font-bold ml-0.5" title="ডিলিট">×</button>
                 </span>
             `).join('');
         }
 
-        window.addCategory = async function() {
-            const input = document.getElementById('newCatName');
-            const name = input.value.trim();
+        window.startEditCategory = function(idx) {
+            const cat = currentCategories[idx];
+            if (!cat) return;
+            document.getElementById('editCatIndex').value = idx;
+            document.getElementById('newCatIcon').value = cat.icon || '🏷️';
+            document.getElementById('newCatName').value = cat.name;
+            document.getElementById('catFormHeading').innerText = "ক্যাটাগরি এডিট করুন";
+            document.getElementById('saveCatBtn').innerText = "সেভ করুন";
+            document.getElementById('saveCatBtn').className = "bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg";
+            document.getElementById('cancelCatEditBtn').classList.remove('hidden');
+        };
+
+        window.resetCategoryForm = function() {
+            document.getElementById('editCatIndex').value = "-1";
+            document.getElementById('newCatIcon').value = "🏷️";
+            document.getElementById('newCatName').value = "";
+            document.getElementById('catFormHeading').innerText = "ক্যাটাগরি যোগ, এডিট ও ডিলিট";
+            document.getElementById('saveCatBtn').innerText = "যোগ করুন";
+            document.getElementById('saveCatBtn').className = "bg-orange-600 hover:bg-orange-700 text-white font-bold px-3.5 py-2 rounded-lg";
+            document.getElementById('cancelCatEditBtn').classList.add('hidden');
+        };
+
+        window.saveCategory = async function() {
+            const idx = Number(document.getElementById('editCatIndex').value);
+            const icon = document.getElementById('newCatIcon').value.trim() || '🏷️';
+            const name = document.getElementById('newCatName').value.trim();
             if (!name) return alert("ক্যাটাগরির নাম লিখুন।");
-            if (currentCategories.includes(name)) return alert("এই ক্যাটাগরি আগেই আছে!");
-            currentCategories.push(name);
-            await setDoc(doc(db, "settings", "categories"), { list: currentCategories });
-            input.value = '';
-            renderCategoryControls();
+
+            if (idx >= 0) {
+                const oldName = currentCategories[idx].name;
+                currentCategories[idx] = { name, icon };
+                await setDoc(doc(db, "settings", "categories"), { list: currentCategories });
+
+                if (oldName !== name) {
+                    for (const p of allAdminProducts) {
+                        if (p.category === oldName) {
+                            await updateDoc(doc(db, "products", p.id), { category: name });
+                        }
+                    }
+                    loadAdminData();
+                } else {
+                    renderCategoryControls();
+                }
+                resetCategoryForm();
+                alert("ক্যাটাগরি আপডেট হয়েছে!");
+            } else {
+                if (currentCategories.some(c => c.name === name)) return alert("এই ক্যাটাগরি আগেই আছে!");
+                currentCategories.push({ name, icon });
+                await setDoc(doc(db, "settings", "categories"), { list: currentCategories });
+                resetCategoryForm();
+                renderCategoryControls();
+            }
         };
 
         window.deleteCategory = async function(idx) {
-            const catName = currentCategories[idx];
+            const catName = currentCategories[idx].name;
             if (confirm(`"${catName}" ক্যাটাগরিটি ডিলিট করতে চান?`)) {
                 currentCategories.splice(idx, 1);
                 await setDoc(doc(db, "settings", "categories"), { list: currentCategories });
+                resetCategoryForm();
                 renderCategoryControls();
             }
         };
@@ -384,8 +471,8 @@
             if (!p) return;
             document.getElementById('editProductId').value = p.id;
             document.getElementById('pName').value = p.name || '';
-            if (!currentCategories.includes(p.category)) {
-                currentCategories.push(p.category);
+            if (!currentCategories.some(c => c.name === p.category)) {
+                currentCategories.push({ name: p.category, icon: '🏷️' });
                 renderCategoryControls();
             }
             document.getElementById('pCategory').value = p.category;
