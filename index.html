@@ -6,15 +6,11 @@
     <title>রুহামা ইসলামিক শপ | Ruhama Islamic Shop</title>
     <meta name="description" content="দেশী আতর, বিদেশী আতর, টুপি, টি-শার্ট, পাঞ্জাবি, পায়জামা, কটি, তসবিহ, জায়নামাজ, কাশ্মীরি রুমাল, পাগড়ী খুচরা ও পাইকারি সুলভ মূল্যে পাওয়া যায়।">
     
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -41,7 +37,7 @@
 </head>
 <body class="text-gray-800">
 
-    <!-- Top Notice Bar (Dynamic from Admin) -->
+    <!-- Top Notice Bar -->
     <div class="bg-secondary text-white text-xs py-1.5 px-4 text-center">
         <span id="siteTopNotice"><i class="fa-solid fa-truck-fast text-primary mr-1"></i> সারা বাংলাদেশে হোম ডেলিভারি | খুচরা ও পাইকারি অর্ডারে বিশেষ ছাড়! কল: 01975 291 148</span>
     </div>
@@ -49,7 +45,6 @@
     <!-- Main Header -->
     <header class="bg-white shadow-sm sticky top-0 z-40">
         <div class="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <!-- Logo -->
             <div class="flex items-center gap-3">
                 <button onclick="toggleMobileMenu()" class="md:hidden text-2xl text-secondary">
                     <i class="fa-solid fa-bars-staggered"></i>
@@ -63,7 +58,6 @@
                 </a>
             </div>
 
-            <!-- Desktop Live Search Bar -->
             <div class="hidden md:flex flex-1 max-w-xl relative">
                 <input type="text" onkeyup="searchProducts(this.value)" placeholder="দেশী-বিদেশী আতর, টুপি, টি-শার্ট, পাঞ্জাবি খুঁজুন..." class="w-full border border-gray-300 rounded-l-full py-2 px-5 focus:outline-none focus:border-primary text-sm">
                 <button class="bg-primary text-white px-6 rounded-r-full hover:bg-orange-600 transition">
@@ -71,7 +65,6 @@
                 </button>
             </div>
 
-            <!-- Header Right Actions -->
             <div class="flex items-center gap-3.5 md:gap-5">
                 <button onclick="toggleWholesaleModal()" class="hidden sm:flex flex-col items-center text-gray-700 hover:text-primary">
                     <i class="fa-solid fa-boxes-stacked text-lg md:text-xl text-purple-700"></i>
@@ -89,7 +82,6 @@
                     <i class="fa-regular fa-user text-xl"></i>
                     <span class="text-xs font-semibold">অ্যাডমিন</span>
                 </a>
-                <!-- Cart Trigger -->
                 <button onclick="toggleCart()" class="relative flex flex-col items-center text-gray-700 hover:text-primary">
                     <div class="relative">
                         <i class="fa-solid fa-cart-shopping text-xl md:text-2xl text-secondary"></i>
@@ -100,7 +92,6 @@
             </div>
         </div>
 
-        <!-- Mobile Search Bar -->
         <div class="md:hidden px-4 pb-2.5">
             <div class="relative flex">
                 <input type="text" onkeyup="searchProducts(this.value)" placeholder="পণ্য খুঁজুন (আতর, টুপি, টি-শার্ট)..." class="w-full border border-gray-300 rounded-l-lg py-1.5 px-3 text-sm focus:outline-none focus:border-primary">
@@ -108,7 +99,6 @@
             </div>
         </div>
 
-        <!-- Dynamic Category Navigation Bar -->
         <nav class="bg-secondary text-white hidden md:block">
             <div class="container mx-auto px-4">
                 <ul id="desktopCategoryNav" class="flex items-center space-x-6 text-sm font-medium py-2.5 overflow-x-auto hide-scrollbar"></ul>
@@ -130,7 +120,6 @@
                     <button onclick="toggleWholesaleModal()" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-lg transition border border-white/20"><i class="fa-solid fa-boxes-stacked mr-1 text-orange-300"></i> পাইকারি অর্ডার ফর্ম</button>
                 </div>
             </div>
-            <!-- Side Promo Card -->
             <div class="bg-orange-50 border border-orange-200 rounded-xl p-6 flex flex-col justify-between shadow-sm">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-200/60 px-2.5 py-1 rounded">বিশেষ কম্বো প্যাক</span>
@@ -147,7 +136,7 @@
             </div>
         </section>
 
-        <!-- Dynamic Featured Categories -->
+        <!-- Dynamic Featured Categories with Custom Emojis -->
         <section>
             <h3 class="text-lg md:text-xl font-bold text-secondary mb-4 border-b pb-2">ক্যাটাগরি সমূহ</h3>
             <div id="featuredCategoriesGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2.5 md:gap-3 text-center"></div>
@@ -160,13 +149,11 @@
                 <button onclick="filterCategory('all')" class="text-sm text-primary font-semibold hover:underline">সব দেখুন <i class="fa-solid fa-arrow-right ml-1"></i></button>
             </div>
 
-            <!-- Loading Spinner -->
             <div id="loadingSpinner" class="text-center py-12">
                 <i class="fa-solid fa-spinner fa-spin text-3xl text-primary"></i>
                 <p class="text-sm text-gray-500 mt-2">পণ্য লোড হচ্ছে...</p>
             </div>
 
-            <!-- Product Grid -->
             <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-5"></div>
         </section>
 
@@ -276,7 +263,7 @@
         </div>
     </div>
 
-    <!-- Product Quick View & Variant Selection Modal -->
+    <!-- Product Quick View Modal -->
     <div id="productModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl relative">
             <button onclick="closeProductModal()" class="absolute top-3 right-3 w-8 h-8 bg-gray-100 hover:bg-red-500 hover:text-white rounded-full flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
@@ -301,7 +288,7 @@
         </div>
     </div>
 
-    <!-- Instant Order Tracking Modal -->
+    <!-- Order Tracking Modal -->
     <div id="trackModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             <button onclick="toggleTrackModal()" class="absolute top-3 right-3 w-8 h-8 bg-gray-100 hover:bg-red-500 hover:text-white rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
@@ -315,7 +302,7 @@
         </div>
     </div>
 
-    <!-- Offcanvas Sidebar Cart & Checkout Drawer -->
+    <!-- Cart Drawer -->
     <div id="cartDrawer" class="fixed inset-0 bg-black/50 z-50 hidden justify-end">
         <div class="bg-white w-full max-w-md h-full flex flex-col justify-between overflow-y-auto">
             <div class="p-4 bg-secondary text-white flex justify-between items-center sticky top-0 z-10">
@@ -326,9 +313,7 @@
             <div class="p-4 flex-1 space-y-4">
                 <div id="cartItemsList" class="space-y-3"></div>
 
-                <!-- Checkout Form -->
                 <div id="checkoutSection" class="hidden border-t pt-4 space-y-3">
-                    <!-- Coupon Input -->
                     <div class="flex gap-2">
                         <input type="text" id="applyCouponInput" placeholder="কুপন কোড থাকলে লিখুন" class="flex-1 border rounded-lg px-3 py-1.5 text-xs uppercase">
                         <button onclick="applyCoupon()" class="bg-secondary text-white text-xs font-bold px-3 py-1.5 rounded-lg">প্রয়োগ করুন</button>
@@ -393,7 +378,7 @@
     <!-- Firebase SDK & App Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, getDoc, doc, addDoc, updateDoc, increment, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, getDoc, doc, addDoc, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBoOGAVGE80OaKY2fdChBoV5747mm9pIr8",
@@ -409,28 +394,29 @@
         const db = getFirestore(app);
 
         const DEFAULT_CATEGORIES = [
-            "দেশী আতর",
-            "বিদেশী আতর",
-            "টুপি",
-            "টি-শার্ট",
-            "পাঞ্জাবি ও পায়জামা",
-            "কটি ও পাগড়ী",
-            "জায়নামাজ ও তসবিহ",
-            "কাশ্মীরি রুমাল",
-            "কম্বো অফার"
+            { name: "দেশী আতর", icon: "🧴" },
+            { name: "বিদেশী আতর", icon: "🧪" },
+            { name: "টুপি", icon: "🧢" },
+            { name: "টি-শার্ট", icon: "👕" },
+            { name: "পাঞ্জাবি ও পায়জামা", icon: "🧥" },
+            { name: "কটি ও পাগড়ী", icon: "👳" },
+            { name: "জায়নামাজ ও তসবিহ", icon: "🕌" },
+            { name: "কাশ্মীরি রুমাল", icon: "🧣" },
+            { name: "কম্বো অফার", icon: "🎁" }
         ];
 
-        const CATEGORY_ICONS = {
-            "দেশী আতর": "fa-spray-can-sparkles",
-            "বিদেশী আতর": "fa-bottle-droplet",
-            "টুপি": "fa-hat-cowboy",
-            "টি-শার্ট": "fa-shirt",
-            "পাঞ্জাবি ও পায়জামা": "fa-user-tie",
-            "কটি ও পাগড়ী": "fa-vest",
-            "জায়নামাজ ও তসবিহ": "fa-kaaba",
-            "কাশ্মীরি রুমাল": "fa-scarf",
-            "কম্বো অফার": "fa-gift"
+        const ICON_MAP = {
+            "দেশী আতর": "🧴", "বিদেশী আতর": "🧪", "টুপি": "🧢", "টি-শার্ট": "👕",
+            "পাঞ্জাবি ও পায়জামা": "🧥", "কটি ও পাগড়ী": "👳", "জায়নামাজ ও তসবিহ": "🕌",
+            "কাশ্মীরি রুমাল": "🧣", "কম্বো অফার": "🎁"
         };
+
+        function normalizeCategoryItem(item) {
+            if (typeof item === 'string') {
+                return { name: item, icon: ICON_MAP[item] || '🏷️' };
+            }
+            return { name: item.name, icon: item.icon || ICON_MAP[item.name] || '🏷️' };
+        }
 
         let categories = [...DEFAULT_CATEGORIES];
         let allProducts = [];
@@ -452,41 +438,33 @@
             alert("বিকাশ/নগদ নম্বর 01310 449 497 কপি হয়েছে!");
         };
 
-        // Load Dynamic Categories
         async function loadCategories() {
             try {
                 const snap = await getDoc(doc(db, "settings", "categories"));
                 if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length > 0) {
-                    categories = snap.data().list;
+                    categories = snap.data().list.map(normalizeCategoryItem);
                 }
             } catch (e) {}
 
-            // Desktop Nav
             const desktopNav = document.getElementById('desktopCategoryNav');
             desktopNav.innerHTML = `<li><button onclick="filterCategory('all')" class="hover:text-primary transition whitespace-nowrap">সকল পণ্য</button></li>` +
-                categories.map(c => `<li><button onclick="filterCategory('${c}')" class="${c === 'কম্বো অফার' ? 'text-primary font-bold' : ''} hover:text-primary transition whitespace-nowrap">${c}</button></li>`).join('');
+                categories.map(c => `<li><button onclick="filterCategory('${c.name}')" class="${c.name === 'কম্বো অফার' ? 'text-primary font-bold' : ''} hover:text-primary transition whitespace-nowrap">${c.icon} ${c.name}</button></li>`).join('');
 
-            // Featured Grid
             const featGrid = document.getElementById('featuredCategoriesGrid');
-            featGrid.innerHTML = categories.map(c => {
-                const icon = CATEGORY_ICONS[c] || 'fa-tag';
-                return `
-                <div onclick="filterCategory('${c}')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
-                    <div class="w-11 h-11 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-lg mb-1.5"><i class="fa-solid ${icon}"></i></div>
-                    <p class="text-xs font-semibold line-clamp-1">${c}</p>
-                </div>`;
-            }).join('');
+            featGrid.innerHTML = categories.map(c => `
+                <div onclick="filterCategory('${c.name}')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
+                    <div class="w-11 h-11 mx-auto bg-orange-50 rounded-full flex items-center justify-center text-2xl mb-1.5">${c.icon}</div>
+                    <p class="text-xs font-semibold line-clamp-1">${c.name}</p>
+                </div>`).join('');
 
-            // Mobile Drawer & Footer
             document.getElementById('mobileCategoryList').innerHTML =
                 `<li><button onclick="filterCategory('all'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">সকল পণ্য</button></li>` +
-                categories.map(c => `<li><button onclick="filterCategory('${c}'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">${c}</button></li>`).join('');
+                categories.map(c => `<li><button onclick="filterCategory('${c.name}'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">${c.icon} ${c.name}</button></li>`).join('');
 
             document.getElementById('footerCategoryList').innerHTML =
-                categories.slice(0, 6).map(c => `<li><button onclick="filterCategory('${c}')" class="hover:text-primary">${c}</button></li>`).join('');
+                categories.slice(0, 6).map(c => `<li><button onclick="filterCategory('${c.name}')" class="hover:text-primary">${c.icon} ${c.name}</button></li>`).join('');
         }
 
-        // Load Dynamic Store Settings
         async function loadStoreSettings() {
             try {
                 const snap = await getDoc(doc(db, "settings", "store"));
@@ -499,7 +477,6 @@
             } catch (e) {}
         }
 
-        // Load Customer Reviews
         async function loadReviews() {
             try {
                 const snap = await getDocs(collection(db, "reviews"));
@@ -520,7 +497,6 @@
             } catch (e) {}
         }
 
-        // Fetch Products
         async function loadProducts() {
             const spinner = document.getElementById('loadingSpinner');
             try {
@@ -536,7 +512,6 @@
             }
         }
 
-        // Display Products
         window.displayProducts = function(products) {
             const grid = document.getElementById('productGrid');
             if (products.length === 0) {
@@ -581,7 +556,6 @@
             }).join('');
         };
 
-        // Product Quick View & Variant Selection Modal
         window.selectModalVariant = function(productId, idx) {
             selectedModalVariantIdx = idx;
             const p = allProducts.find(item => item.id === productId);
@@ -652,7 +626,6 @@
             modal.classList.remove('flex');
         };
 
-        // Wholesale Request Modal
         window.toggleWholesaleModal = function() {
             const modal = document.getElementById('wholesaleModal');
             modal.classList.toggle('hidden');
@@ -683,7 +656,6 @@
             }
         };
 
-        // Instant & Live Order Tracking (Never Hangs)
         window.toggleTrackModal = function() {
             const modal = document.getElementById('trackModal');
             modal.classList.toggle('hidden');
@@ -723,14 +695,11 @@
                             <span class="text-primary">বিল: ৳${o.totalAmount}</span>
                         </div>
                         <p class="text-xs text-gray-700">পণ্য: ${items}</p>
-                        
-                        <!-- Visual Progress Steps -->
                         <div class="grid grid-cols-4 gap-1 text-[10px] text-center font-bold pt-1">
                             ${steps.map((st, idx) => `
                                 <div class="py-1 rounded ${idx <= activeIdx ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-500'}">${st}</div>
                             `).join('')}
                         </div>
-
                         ${o.trackingNote ? `
                             <div class="bg-white border-l-4 border-primary p-2 rounded text-xs text-gray-800">
                                 <strong>বর্তমান অবস্থান:</strong> ${o.trackingNote}
@@ -916,7 +885,6 @@
                     createdAt: serverTimestamp()
                 });
 
-                // Auto reduce stock for ordered products
                 for (const item of cart) {
                     try {
                         const prodRef = doc(db, "products", item.id);
