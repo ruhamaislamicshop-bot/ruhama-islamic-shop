@@ -12,7 +12,7 @@
         @media print { .no-print { display: none !important; } }
     </style>
 </head>
-<body class="p-4">
+<body class="p-3 md:p-5">
 
     <!-- Login Section -->
     <div id="loginBox" class="max-w-md mx-auto mt-16 bg-white p-6 rounded-xl shadow-md">
@@ -29,12 +29,15 @@
     </div>
 
     <!-- Dashboard Section -->
-    <div id="dashboardBox" class="hidden max-w-6xl mx-auto space-y-6 no-print">
+    <div id="dashboardBox" class="hidden max-w-7xl mx-auto space-y-6 no-print">
         <!-- Top Header -->
         <div class="bg-white p-4 rounded-xl shadow flex flex-wrap justify-between items-center gap-4">
-            <div>
-                <h1 class="text-xl font-bold text-gray-800">রুহামা ইসলামিক শপ - কন্ট্রোল প্যানেল</h1>
-                <p class="text-xs text-gray-500">পরিচালক: মুফতি রাকিব বিন খলিল</p>
+            <div class="flex items-center gap-3">
+                <img src="logo.jpeg" alt="Logo" class="h-11 w-auto rounded-lg object-contain">
+                <div>
+                    <h1 class="text-xl font-bold text-gray-800">রুহামা ইসলামিক শপ - কন্ট্রোল প্যানেল</h1>
+                    <p class="text-xs text-gray-500">পরিচালক: মুফতি রাকিব বিন খলিল</p>
+                </div>
             </div>
             <div class="flex gap-2">
                 <a href="index.html" target="_blank" class="bg-gray-800 text-white px-4 py-2 rounded-lg text-sm">লাইভ সাইট দেখুন</a>
@@ -43,9 +46,9 @@
         </div>
 
         <!-- Analytics Summary Cards -->
-        <div class="grid grid-cols-3 gap-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div class="bg-white p-4 rounded-xl shadow border-l-4 border-orange-500">
-                <p class="text-xs text-gray-500">মোট অর্ডার</p>
+                <p class="text-xs text-gray-500">মোট খুচরা অর্ডার</p>
                 <h3 id="statOrders" class="text-2xl font-bold text-gray-800">0</h3>
             </div>
             <div class="bg-white p-4 rounded-xl shadow border-l-4 border-green-600">
@@ -56,30 +59,41 @@
                 <p class="text-xs text-gray-500">মোট প্রোডাক্ট</p>
                 <h3 id="statProducts" class="text-2xl font-bold text-gray-800">0</h3>
             </div>
+            <div class="bg-white p-4 rounded-xl shadow border-l-4 border-purple-600">
+                <p class="text-xs text-gray-500">পাইকারি রিকোয়েস্ট</p>
+                <h3 id="statWholesale" class="text-2xl font-bold text-purple-700">0</h3>
+            </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Left Column: Add Product & Site Settings -->
+            <!-- Left Column: Product Form, Categories, Coupons, Reviews & Settings -->
             <div class="space-y-6">
-                <!-- Add Product Form -->
-                <div class="bg-white p-5 rounded-xl shadow">
-                    <h3 class="font-bold text-lg border-b pb-2 mb-4">নতুন প্রোডাক্ট যোগ করুন</h3>
+                <!-- Add / Edit Product Form -->
+                <div id="productFormBox" class="bg-white p-5 rounded-xl shadow border-2 border-transparent">
+                    <div class="flex justify-between items-center border-b pb-2 mb-4">
+                        <h3 id="productFormTitle" class="font-bold text-lg text-gray-800">নতুন প্রোডাক্ট যোগ করুন</h3>
+                        <button id="cancelEditBtn" onclick="resetProductForm()" class="hidden text-xs bg-gray-200 hover:bg-gray-300 px-2.5 py-1 rounded font-bold">বাতিল করুন</button>
+                    </div>
+                    <input type="hidden" id="editProductId">
                     <div class="space-y-3 text-sm">
-                        <input type="text" id="pName" placeholder="পণ্যের নাম (যেমন: কস্তুরি আতর ১২ মিলি)" class="w-full border p-2.5 rounded-lg">
-                        <select id="pCategory" class="w-full border p-2.5 rounded-lg">
-                            <option value="আতর">দেশী-বিদেশী আতর</option>
-                            <option value="টুপি">টুপি</option>
-                            <option value="পাঞ্জাবি ও পায়জামা">পাঞ্জাবি ও পায়জামা</option>
-                            <option value="কটি ও পাগড়ী">কটি ও পাগড়ী</option>
-                            <option value="জায়নামাজ ও তসবিহ">জায়নামাজ ও তসবিহ</option>
-                            <option value="কাশ্মীরি রুমাল">কাশ্মীরি রুমাল</option>
-                            <option value="নামাজী হিজাব">নামাজী হিজাব</option>
-                            <option value="কম্বো অফার">কম্বো অফার</option>
-                        </select>
+                        <input type="text" id="pName" placeholder="পণ্যের নাম (যেমন: কস্তুরি আতর / পোলো টি-শার্ট)" class="w-full border p-2.5 rounded-lg">
+                        <select id="pCategory" class="w-full border p-2.5 rounded-lg"></select>
+                        
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="number" id="pPrice" placeholder="বিক্রয় মূল্য (৳)" class="w-full border p-2.5 rounded-lg">
+                            <input type="number" id="pPrice" placeholder="মূল বিক্রয় মূল্য (৳)" class="w-full border p-2.5 rounded-lg">
                             <input type="number" id="pOldPrice" placeholder="পূর্বের মূল্য (অপশনাল)" class="w-full border p-2.5 rounded-lg">
                         </div>
+
+                        <!-- Dynamic Variants (ml for Perfume / Size for T-shirt, Panjabi, Tupi) -->
+                        <div class="bg-orange-50/70 border border-orange-200 p-3 rounded-lg space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-gray-700">মিলি (ml) বা সাইজ ও আলাদা দাম (অপশনাল):</span>
+                                <button type="button" onclick="addVariantRow()" class="bg-orange-600 text-white text-xs px-2.5 py-1 rounded hover:bg-orange-700">+ অপশন যোগ</button>
+                            </div>
+                            <p class="text-[11px] text-gray-500">যেমন আতরের জন্য: ৩ মিলি (৳১৫০), ৬ মিলি (৳২৮০) অথবা টি-শার্ট/পাঞ্জাবির জন্য: M, L, XL</p>
+                            <div id="variantsContainer" class="space-y-2"></div>
+                        </div>
+
                         <div class="grid grid-cols-2 gap-2">
                             <input type="number" id="pStock" placeholder="স্টক পরিমাণ (যেমন: 50)" class="w-full border p-2.5 rounded-lg">
                             <select id="pBadge" class="w-full border p-2.5 rounded-lg">
@@ -92,15 +106,59 @@
                         <textarea id="pDesc" rows="2" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ (অপশনাল)" class="w-full border p-2.5 rounded-lg"></textarea>
                         
                         <div>
-                            <input type="url" id="pImage" oninput="previewAdminImage(this.value)" placeholder="Google Drive বা যেকোনো ছবির লিংক পেস্ট করুন" class="w-full border p-2.5 rounded-lg">
+                            <input type="url" id="pImage" oninput="previewAdminImage(this.value)" placeholder="ছবির ডাইরেক্ট লিংক (ImgBB / Postimages / Drive)" class="w-full border p-2.5 rounded-lg">
                             <div id="imgPreviewBox" class="hidden mt-2 flex items-center gap-3 bg-gray-50 p-2 rounded border">
                                 <img id="imgPreview" src="" class="w-14 h-14 object-cover rounded border">
-                                <span class="text-xs text-green-600 font-semibold">ছবিটি সঠিকভাবে লোড হয়েছে!</span>
+                                <span class="text-xs text-green-600 font-semibold">ছবিটি লোড হয়েছে!</span>
                             </div>
                         </div>
 
-                        <button onclick="addProduct()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-lg">প্রোডাক্ট সেভ করুন</button>
+                        <button id="saveProductBtn" onclick="saveProduct()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-lg">প্রোডাক্ট সেভ করুন</button>
                     </div>
+                </div>
+
+                <!-- Dynamic Category Management -->
+                <div class="bg-white p-5 rounded-xl shadow">
+                    <h3 class="font-bold text-lg border-b pb-2 mb-3">ক্যাটাগরি যোগ ও ডিলিট</h3>
+                    <div class="flex gap-2 mb-3 text-sm">
+                        <input type="text" id="newCatName" placeholder="নতুন ক্যাটাগরির নাম লিখুন..." class="flex-1 border p-2 rounded-lg">
+                        <button onclick="addCategory()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-3 py-2 rounded-lg">যোগ করুন</button>
+                    </div>
+                    <div id="categoryListAdmin" class="flex flex-wrap gap-2 text-xs"></div>
+                </div>
+
+                <!-- Discount Coupon Management -->
+                <div class="bg-white p-5 rounded-xl shadow">
+                    <h3 class="font-bold text-lg border-b pb-2 mb-3">ডিসকাউন্ট কুপন কোড</h3>
+                    <div class="space-y-2 text-sm mb-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="couponCode" placeholder="কোড (যেমন: RUHAMA50)" class="border p-2 rounded-lg uppercase">
+                            <select id="couponType" class="border p-2 rounded-lg">
+                                <option value="flat">নির্দিষ্ট টাকা ছাড় (৳)</option>
+                                <option value="percent">শতকরা ছাড় (%)</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="couponValue" placeholder="ছাড়ের পরিমাণ (যেমন: 50)" class="border p-2 rounded-lg">
+                            <input type="number" id="couponMin" placeholder="সর্বনিম্ন অর্ডার (৳)" class="border p-2 rounded-lg">
+                        </div>
+                        <button onclick="addCoupon()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg">কুপন তৈরি করুন</button>
+                    </div>
+                    <div id="couponListAdmin" class="space-y-1.5 text-xs"></div>
+                </div>
+
+                <!-- Customer Reviews Management -->
+                <div class="bg-white p-5 rounded-xl shadow">
+                    <h3 class="font-bold text-lg border-b pb-2 mb-3">কাস্টমার রিভিউ যুক্ত করুন</h3>
+                    <div class="space-y-2 text-sm mb-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="revName" placeholder="কাস্টমারের নাম" class="border p-2 rounded-lg">
+                            <input type="text" id="revLocation" placeholder="ঠিকানা (যেমন: ঢাকা)" class="border p-2 rounded-lg">
+                        </div>
+                        <textarea id="revText" rows="2" placeholder="কাস্টমারের মতামত লিখুন..." class="w-full border p-2 rounded-lg"></textarea>
+                        <button onclick="addReview()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 rounded-lg">রিভিউ প্রকাশ করুন</button>
+                    </div>
+                    <div id="reviewListAdmin" class="space-y-1.5 text-xs max-h-40 overflow-y-auto"></div>
                 </div>
 
                 <!-- Banner & Notice Settings -->
@@ -115,18 +173,24 @@
                 </div>
             </div>
 
-            <!-- Right Column: Orders & Inventory -->
+            <!-- Right Column: Orders, Wholesale Requests & Product Inventory -->
             <div class="lg:col-span-2 space-y-6">
                 <!-- Customer Orders -->
                 <div class="bg-white p-5 rounded-xl shadow">
-                    <h3 class="font-bold text-lg border-b pb-2 mb-4">কাস্টমার অর্ডার সমূহ</h3>
-                    <div id="ordersList" class="space-y-3 max-h-[450px] overflow-y-auto text-sm">লোড হচ্ছে...</div>
+                    <h3 class="font-bold text-lg border-b pb-2 mb-4">কাস্টমার অর্ডার ও লাইভ ট্র্যাকিং আপডেট</h3>
+                    <div id="ordersList" class="space-y-3 max-h-[520px] overflow-y-auto text-sm">লোড হচ্ছে...</div>
+                </div>
+
+                <!-- Wholesale Requests -->
+                <div class="bg-white p-5 rounded-xl shadow">
+                    <h3 class="font-bold text-lg border-b pb-2 mb-4 text-purple-800"><i class="fa-solid fa-boxes-stacked mr-1"></i> পাইকারি অর্ডার রিকোয়েস্ট সমূহ</h3>
+                    <div id="wholesaleList" class="space-y-3 max-h-[350px] overflow-y-auto text-sm">লোড হচ্ছে...</div>
                 </div>
 
                 <!-- Product Inventory -->
                 <div class="bg-white p-5 rounded-xl shadow">
-                    <h3 class="font-bold text-lg border-b pb-2 mb-4">বর্তমান প্রোডাক্ট তালিকা</h3>
-                    <div id="adminProductList" class="space-y-2 max-h-[450px] overflow-y-auto text-sm">লোড হচ্ছে...</div>
+                    <h3 class="font-bold text-lg border-b pb-2 mb-4">বর্তমান প্রোডাক্ট তালিকা (এডিট ও ডিলিট)</h3>
+                    <div id="adminProductList" class="space-y-2 max-h-[500px] overflow-y-auto text-sm">লোড হচ্ছে...</div>
                 </div>
             </div>
         </div>
@@ -138,9 +202,8 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, setDoc, orderBy, query } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, getDoc, deleteDoc, doc, updateDoc, setDoc, orderBy, query } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Firebase Config
         const firebaseConfig = {
             apiKey: "AIzaSyBoOGAVGE80OaKY2fdChBoV5747mm9pIr8",
             authDomain: "ruhama-islamic-shop.firebaseapp.com",
@@ -155,14 +218,26 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Google Drive ও যেকোনো লিংক কনভার্টার
+        const DEFAULT_CATEGORIES = [
+            "দেশী আতর",
+            "বিদেশী আতর",
+            "টুপি",
+            "টি-শার্ট",
+            "পাঞ্জাবি ও পায়জামা",
+            "কটি ও পাগড়ী",
+            "জায়নামাজ ও তসবিহ",
+            "কাশ্মীরি রুমাল",
+            "কম্বো অফার"
+        ];
+
+        let currentCategories = [...DEFAULT_CATEGORIES];
+        let allAdminProducts = [];
+
         window.formatImageUrl = function(url) {
             if (!url) return '';
             if (url.includes('drive.google.com')) {
                 const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
-                if (match && match[1]) {
-                    return `https://lh3.googleusercontent.com/d/${match[1]}`;
-                }
+                if (match && match[1]) return `https://lh3.googleusercontent.com/d/${match[1]}`;
             }
             return url;
         };
@@ -178,6 +253,30 @@
                 box.classList.add('hidden');
             }
         };
+
+        // Variant Rows (ml or Size with separate price)
+        window.addVariantRow = function(label = '', price = '') {
+            const container = document.getElementById('variantsContainer');
+            const row = document.createElement('div');
+            row.className = 'flex gap-2 items-center variant-row';
+            row.innerHTML = `
+                <input type="text" placeholder="মিলি/সাইজ (যেমন: ৬ মিলি বা L)" value="${label}" class="var-label w-1/2 border p-1.5 rounded bg-white text-xs">
+                <input type="number" placeholder="দাম (৳)" value="${price}" class="var-price w-1/3 border p-1.5 rounded bg-white text-xs">
+                <button type="button" onclick="this.parentElement.remove()" class="text-red-600 px-2 font-bold">✕</button>
+            `;
+            container.appendChild(row);
+        };
+
+        function getVariantsFromForm() {
+            const rows = document.querySelectorAll('#variantsContainer .variant-row');
+            const variants = [];
+            rows.forEach(r => {
+                const label = r.querySelector('.var-label').value.trim();
+                const price = Number(r.querySelector('.var-price').value);
+                if (label && price > 0) variants.push({ label, price });
+            });
+            return variants;
+        }
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -199,23 +298,130 @@
 
         window.logoutAdmin = () => signOut(auth);
 
-        window.addProduct = async function() {
+        // Category Management
+        async function loadCategories() {
+            try {
+                const snap = await getDoc(doc(db, "settings", "categories"));
+                if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length > 0) {
+                    currentCategories = snap.data().list;
+                } else {
+                    currentCategories = [...DEFAULT_CATEGORIES];
+                    await setDoc(doc(db, "settings", "categories"), { list: currentCategories });
+                }
+            } catch (e) {
+                currentCategories = [...DEFAULT_CATEGORIES];
+            }
+            renderCategoryControls();
+        }
+
+        function renderCategoryControls() {
+            const select = document.getElementById('pCategory');
+            const prevVal = select.value;
+            select.innerHTML = currentCategories.map(c => `<option value="${c}">${c}</option>`).join('');
+            if (currentCategories.includes(prevVal)) select.value = prevVal;
+
+            const listDiv = document.getElementById('categoryListAdmin');
+            listDiv.innerHTML = currentCategories.map((c, idx) => `
+                <span class="inline-flex items-center gap-1.5 bg-gray-100 border px-2.5 py-1 rounded-full font-semibold">
+                    ${c}
+                    <button onclick="deleteCategory(${idx})" class="text-red-600 hover:text-red-800 font-bold ml-1" title="ডিলিট">×</button>
+                </span>
+            `).join('');
+        }
+
+        window.addCategory = async function() {
+            const input = document.getElementById('newCatName');
+            const name = input.value.trim();
+            if (!name) return alert("ক্যাটাগরির নাম লিখুন।");
+            if (currentCategories.includes(name)) return alert("এই ক্যাটাগরি আগেই আছে!");
+            currentCategories.push(name);
+            await setDoc(doc(db, "settings", "categories"), { list: currentCategories });
+            input.value = '';
+            renderCategoryControls();
+        };
+
+        window.deleteCategory = async function(idx) {
+            const catName = currentCategories[idx];
+            if (confirm(`"${catName}" ক্যাটাগরিটি ডিলিট করতে চান?`)) {
+                currentCategories.splice(idx, 1);
+                await setDoc(doc(db, "settings", "categories"), { list: currentCategories });
+                renderCategoryControls();
+            }
+        };
+
+        // Add or Update Product
+        window.saveProduct = async function() {
+            const editId = document.getElementById('editProductId').value;
             const name = document.getElementById('pName').value.trim();
             const category = document.getElementById('pCategory').value;
-            const price = Number(document.getElementById('pPrice').value);
+            const variants = getVariantsFromForm();
+            let price = Number(document.getElementById('pPrice').value);
+            if (!price && variants.length > 0) price = variants[0].price;
             const oldPrice = Number(document.getElementById('pOldPrice').value) || null;
-            const stock = Number(document.getElementById('pStock').value) || 10;
+            const stock = Number(document.getElementById('pStock').value);
+            const finalStock = isNaN(stock) || document.getElementById('pStock').value === '' ? 20 : stock;
             const badge = document.getElementById('pBadge').value;
             const description = document.getElementById('pDesc').value.trim();
             const image = formatImageUrl(document.getElementById('pImage').value.trim());
 
             if (!name || !price || !image) return alert("পণ্যের নাম, মূল্য এবং ছবির লিংক দিন।");
 
-            await addDoc(collection(db, "products"), { name, category, price, oldPrice, stock, badge, description, image });
-            alert("প্রোডাক্ট সফলভাবে যুক্ত হয়েছে!");
-            ['pName','pPrice','pOldPrice','pStock','pDesc','pImage'].forEach(id => document.getElementById(id).value = '');
-            document.getElementById('imgPreviewBox').classList.add('hidden');
+            const payload = { name, category, price, oldPrice, stock: finalStock, badge, description, image, variants };
+
+            if (editId) {
+                await updateDoc(doc(db, "products", editId), payload);
+                alert("প্রোডাক্ট সফলভাবে আপডেট (Edit) হয়েছে!");
+            } else {
+                await addDoc(collection(db, "products"), payload);
+                alert("নতুন প্রোডাক্ট সফলভাবে যুক্ত হয়েছে!");
+            }
+            resetProductForm();
             loadAdminData();
+        };
+
+        window.editProduct = function(id) {
+            const p = allAdminProducts.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('pName').value = p.name || '';
+            if (!currentCategories.includes(p.category)) {
+                currentCategories.push(p.category);
+                renderCategoryControls();
+            }
+            document.getElementById('pCategory').value = p.category;
+            document.getElementById('pPrice').value = p.price || '';
+            document.getElementById('pOldPrice').value = p.oldPrice || '';
+            document.getElementById('pStock').value = p.stock ?? 20;
+            document.getElementById('pBadge').value = p.badge || '';
+            document.getElementById('pDesc').value = p.description || '';
+            document.getElementById('pImage').value = p.image || '';
+            previewAdminImage(p.image || '');
+
+            const container = document.getElementById('variantsContainer');
+            container.innerHTML = '';
+            if (Array.isArray(p.variants)) {
+                p.variants.forEach(v => addVariantRow(v.label, v.price));
+            }
+
+            document.getElementById('productFormTitle').innerText = "প্রোডাক্ট এডিট করুন";
+            document.getElementById('saveProductBtn').innerText = "পরিবর্তন সেভ করুন (Update)";
+            document.getElementById('saveProductBtn').className = "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-lg";
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            document.getElementById('productFormBox').classList.add('border-blue-500');
+            document.getElementById('productFormBox').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.resetProductForm = function() {
+            document.getElementById('editProductId').value = '';
+            ['pName','pPrice','pOldPrice','pStock','pDesc','pImage'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('pBadge').value = '';
+            document.getElementById('variantsContainer').innerHTML = '';
+            document.getElementById('imgPreviewBox').classList.add('hidden');
+            document.getElementById('productFormTitle').innerText = "নতুন প্রোডাক্ট যোগ করুন";
+            document.getElementById('saveProductBtn').innerText = "প্রোডাক্ট সেভ করুন";
+            document.getElementById('saveProductBtn').className = "w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-lg";
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            document.getElementById('productFormBox').classList.remove('border-blue-500');
         };
 
         window.deleteProduct = async function(id) {
@@ -225,15 +431,66 @@
             }
         };
 
+        // Order Status & Live Tracking Note Update
         window.updateOrderStatus = async function(id, status) {
             await updateDoc(doc(db, "orders", id), { status });
             loadAdminData();
         };
 
-        // অর্ডার ডিলিট করার নতুন ফাংশন
+        window.saveTrackingNote = async function(id) {
+            const note = document.getElementById(`trackNote_${id}`).value.trim();
+            await updateDoc(doc(db, "orders", id), { trackingNote: note });
+            alert("কাস্টমারের জন্য লাইভ লোকেশন/ট্র্যাকিং তথ্য আপডেট হয়েছে!");
+        };
+
         window.deleteOrder = async function(id) {
             if (confirm("আপনি কি নিশ্চিত যে এই অর্ডারটি স্থায়ীভাবে ডিলিট করতে চান?")) {
                 await deleteDoc(doc(db, "orders", id));
+                loadAdminData();
+            }
+        };
+
+        // Wholesale Requests
+        window.deleteWholesale = async function(id) {
+            if (confirm("এই পাইকারি রিকোয়েস্টটি ডিলিট করতে চান?")) {
+                await deleteDoc(doc(db, "wholesale_orders", id));
+                loadAdminData();
+            }
+        };
+
+        // Coupons
+        window.addCoupon = async function() {
+            const code = document.getElementById('couponCode').value.trim().toUpperCase();
+            const type = document.getElementById('couponType').value;
+            const value = Number(document.getElementById('couponValue').value);
+            const minOrder = Number(document.getElementById('couponMin').value) || 0;
+            if (!code || !value) return alert("কুপন কোড এবং ছাড়ের পরিমাণ লিখুন।");
+            await setDoc(doc(db, "coupons", code), { code, type, value, minOrder });
+            ['couponCode', 'couponValue', 'couponMin'].forEach(id => document.getElementById(id).value = '');
+            loadAdminData();
+        };
+
+        window.deleteCoupon = async function(code) {
+            if (confirm("কুপনটি ডিলিট করতে চান?")) {
+                await deleteDoc(doc(db, "coupons", code));
+                loadAdminData();
+            }
+        };
+
+        // Customer Reviews
+        window.addReview = async function() {
+            const name = document.getElementById('revName').value.trim();
+            const location = document.getElementById('revLocation').value.trim() || 'বাংলাদেশ';
+            const text = document.getElementById('revText').value.trim();
+            if (!name || !text) return alert("কাস্টমারের নাম এবং মতামত লিখুন।");
+            await addDoc(collection(db, "reviews"), { name, location, text });
+            ['revName', 'revLocation', 'revText'].forEach(id => document.getElementById(id).value = '');
+            loadAdminData();
+        };
+
+        window.deleteReview = async function(id) {
+            if (confirm("রিভিউটি ডিলিট করতে চান?")) {
+                await deleteDoc(doc(db, "reviews", id));
                 loadAdminData();
             }
         };
@@ -271,6 +528,7 @@
                         <thead><tr class="bg-gray-100"><th class="border p-2 text-left">পণ্যের বিবরণ</th><th class="border p-2">পরিমাণ</th><th class="border p-2 text-right">মূল্য</th></tr></thead>
                         <tbody>
                             ${o.items.map(i => `<tr><td class="border p-2">${i.name}</td><td class="border p-2 text-center">${i.qty}</td><td class="border p-2 text-right">৳${i.price * i.qty}</td></tr>`).join('')}
+                            ${o.discount ? `<tr><td colspan="2" class="border p-2 text-right text-green-700">কুপন ছাড় (${o.couponCode || ''}):</td><td class="border p-2 text-right text-green-700">-৳${o.discount}</td></tr>` : ''}
                             <tr><td colspan="2" class="border p-2 text-right">ডেলিভারি চার্জ:</td><td class="border p-2 text-right">৳${o.deliveryCharge}</td></tr>
                             <tr class="font-bold"><td colspan="2" class="border p-2 text-right">সর্বমোট বিল:</td><td class="border p-2 text-right">৳${o.totalAmount}</td></tr>
                         </tbody>
@@ -284,40 +542,60 @@
         };
 
         async function loadAdminData() {
+            await loadCategories();
+
+            // Load Products
             const prodSnap = await getDocs(collection(db, "products"));
             const prodList = document.getElementById('adminProductList');
             prodList.innerHTML = '';
+            allAdminProducts = [];
             document.getElementById('statProducts').innerText = prodSnap.size;
 
             prodSnap.forEach((docSnap) => {
-                const p = docSnap.data();
+                const p = { id: docSnap.id, ...docSnap.data() };
+                allAdminProducts.push(p);
+                const varBadge = p.variants && p.variants.length > 0
+                    ? `<span class="text-[11px] bg-orange-100 text-orange-800 px-1.5 py-0.5 rounded ml-1">${p.variants.map(v => `${v.label}: ৳${v.price}`).join(', ')}</span>`
+                    : '';
                 prodList.innerHTML += `
-                <div class="flex items-center justify-between border p-2.5 rounded-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 border p-2.5 rounded-lg">
                     <div class="flex items-center gap-3">
-                        <img src="${p.image}" class="w-10 h-10 rounded object-cover">
+                        <img src="${p.image}" class="w-11 h-11 rounded object-cover border">
                         <div>
                             <p class="font-bold">${p.name} <span class="text-xs text-gray-500">(${p.category})</span></p>
-                            <p class="text-xs text-orange-700">মূল্য: ৳${p.price} | স্টক: ${p.stock} টি</p>
+                            <p class="text-xs text-orange-700">মূল্য: ৳${p.price} | স্টক: ${p.stock} টি ${varBadge}</p>
                         </div>
                     </div>
-                    <button onclick="deleteProduct('${docSnap.id}')" class="text-red-600 hover:bg-red-50 px-3 py-1 rounded text-xs font-bold">ডিলিট</button>
+                    <div class="flex gap-1.5">
+                        <button onclick="editProduct('${docSnap.id}')" class="bg-blue-50 text-blue-700 hover:bg-blue-100 px-3 py-1 rounded text-xs font-bold"><i class="fa-solid fa-pen-to-square mr-1"></i>এডিট</button>
+                        <button onclick="deleteProduct('${docSnap.id}')" class="bg-red-50 text-red-600 hover:bg-red-100 px-3 py-1 rounded text-xs font-bold"><i class="fa-solid fa-trash mr-1"></i>ডিলিট</button>
+                    </div>
                 </div>`;
             });
 
-            const orderSnap = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc")));
+            // Load Orders
+            let orderDocs = [];
+            try {
+                const orderSnap = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc")));
+                orderSnap.forEach(d => orderDocs.push(d));
+            } catch (e) {
+                const orderSnap = await getDocs(collection(db, "orders"));
+                orderSnap.forEach(d => orderDocs.push(d));
+            }
+
             const orderList = document.getElementById('ordersList');
             orderList.innerHTML = '';
-            document.getElementById('statOrders').innerText = orderSnap.size;
+            document.getElementById('statOrders').innerText = orderDocs.length;
             let totalSales = 0;
 
-            orderSnap.forEach((docSnap) => {
+            orderDocs.forEach((docSnap) => {
                 const o = docSnap.data();
                 totalSales += Number(o.totalAmount || 0);
-                const itemsText = o.items.map(i => `${i.name} (${i.qty}টি)`).join(', ');
+                const itemsText = (o.items || []).map(i => `${i.name} (${i.qty}টি)`).join(', ');
                 const encodedOrder = encodeURIComponent(JSON.stringify(o));
 
                 orderList.innerHTML += `
-                <div class="border p-3 rounded-lg bg-gray-50 space-y-1">
+                <div class="border p-3 rounded-lg bg-gray-50 space-y-2">
                     <div class="flex justify-between font-bold">
                         <span>${o.customerName} (${o.customerPhone})</span>
                         <span class="text-orange-600">মোট: ৳${o.totalAmount}</span>
@@ -325,11 +603,18 @@
                     <p class="text-xs text-gray-600">ঠিকানা: ${o.customerAddress}</p>
                     <p class="text-xs font-semibold text-gray-800">পণ্য: ${itemsText}</p>
                     <p class="text-xs text-blue-700">পেমেন্ট: ${o.paymentMethod} | TrxID: ${o.trxId}</p>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    
+                    <!-- Live Tracking Location Input -->
+                    <div class="flex gap-1.5 pt-1">
+                        <input type="text" id="trackNote_${docSnap.id}" value="${o.trackingNote || ''}" placeholder="পণ্যটি এখন কোথায় আছে লিখুন (যেমন: টাঙ্গাইল হাব-এ আছে)..." class="flex-1 border bg-white rounded px-2.5 py-1 text-xs">
+                        <button onclick="saveTrackingNote('${docSnap.id}')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded text-xs font-bold">লোকেশন আপডেট</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <span class="text-xs font-bold px-2 py-0.5 rounded bg-yellow-200 text-yellow-800">${o.status}</span>
                         <div class="flex items-center gap-2">
                             <button onclick="printInvoice('${encodedOrder}')" class="bg-gray-800 hover:bg-black text-white px-2.5 py-1 rounded text-xs"><i class="fa-solid fa-print mr-1"></i>মেমো</button>
-                            <select onchange="updateOrderStatus('${docSnap.id}', this.value)" class="border rounded px-2 py-1 text-xs">
+                            <select onchange="updateOrderStatus('${docSnap.id}', this.value)" class="border bg-white rounded px-2 py-1 text-xs">
                                 <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
                                 <option value="Confirmed" ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
                                 <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
@@ -341,6 +626,50 @@
                 </div>`;
             });
             document.getElementById('statSales').innerText = `৳${totalSales}`;
+
+            // Load Wholesale Orders
+            const wSnap = await getDocs(collection(db, "wholesale_orders"));
+            document.getElementById('statWholesale').innerText = wSnap.size;
+            const wList = document.getElementById('wholesaleList');
+            wList.innerHTML = wSnap.empty ? '<p class="text-gray-400 text-xs">এখনো কোনো পাইকারি রিকোয়েস্ট আসেনি।</p>' : '';
+            wSnap.forEach(d => {
+                const w = d.data();
+                wList.innerHTML += `
+                <div class="border border-purple-200 bg-purple-50/40 p-3 rounded-lg flex justify-between items-start gap-2">
+                    <div>
+                        <p class="font-bold text-gray-800">${w.orgName || 'প্রতিষ্ঠান'} — ${w.name} (${w.phone})</p>
+                        <p class="text-xs text-gray-600">ঠিকানা: ${w.address}</p>
+                        <p class="text-xs text-purple-900 font-semibold mt-1">চাহিদা: ${w.details}</p>
+                    </div>
+                    <button onclick="deleteWholesale('${d.id}')" class="text-red-600 text-xs font-bold px-2 py-1 bg-white border rounded">ডিলিট</button>
+                </div>`;
+            });
+
+            // Load Coupons
+            const cSnap = await getDocs(collection(db, "coupons"));
+            const cList = document.getElementById('couponListAdmin');
+            cList.innerHTML = '';
+            cSnap.forEach(d => {
+                const c = d.data();
+                cList.innerHTML += `
+                <div class="flex justify-between items-center bg-blue-50 border border-blue-200 px-2.5 py-1.5 rounded">
+                    <span><strong>${c.code}</strong> — ${c.type === 'percent' ? c.value + '%' : '৳' + c.value} ছাড় (সর্বনিম্ন ৳${c.minOrder})</span>
+                    <button onclick="deleteCoupon('${c.code}')" class="text-red-600 font-bold">✕</button>
+                </div>`;
+            });
+
+            // Load Reviews
+            const rSnap = await getDocs(collection(db, "reviews"));
+            const rList = document.getElementById('reviewListAdmin');
+            rList.innerHTML = '';
+            rSnap.forEach(d => {
+                const r = d.data();
+                rList.innerHTML += `
+                <div class="flex justify-between items-center bg-gray-50 border px-2.5 py-1.5 rounded">
+                    <span><strong>${r.name}</strong> (${r.location}): ${r.text}</span>
+                    <button onclick="deleteReview('${d.id}')" class="text-red-600 font-bold ml-2">✕</button>
+                </div>`;
+            });
         }
     </script>
 </body>
