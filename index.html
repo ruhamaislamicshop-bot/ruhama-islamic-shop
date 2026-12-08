@@ -136,7 +136,7 @@
             </div>
         </section>
 
-        <!-- Dynamic Featured Categories with Custom Emojis -->
+        <!-- Dynamic Featured Categories (Clean Vector Icons) -->
         <section>
             <h3 class="text-lg md:text-xl font-bold text-secondary mb-4 border-b pb-2">ক্যাটাগরি সমূহ</h3>
             <div id="featuredCategoriesGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2.5 md:gap-3 text-center"></div>
@@ -394,28 +394,35 @@
         const db = getFirestore(app);
 
         const DEFAULT_CATEGORIES = [
-            { name: "দেশী আতর", icon: "🧴" },
-            { name: "বিদেশী আতর", icon: "🧪" },
-            { name: "টুপি", icon: "🧢" },
-            { name: "টি-শার্ট", icon: "👕" },
-            { name: "পাঞ্জাবি ও পায়জামা", icon: "🧥" },
-            { name: "কটি ও পাগড়ী", icon: "👳" },
-            { name: "জায়নামাজ ও তসবিহ", icon: "🕌" },
-            { name: "কাশ্মীরি রুমাল", icon: "🧣" },
-            { name: "কম্বো অফার", icon: "🎁" }
+            { name: "দেশী আতর", icon: "fa-spray-can-sparkles" },
+            { name: "বিদেশী আতর", icon: "fa-bottle-droplet" },
+            { name: "টুপি", icon: "fa-hat-cowboy" },
+            { name: "টি-শার্ট", icon: "fa-shirt" },
+            { name: "পাঞ্জাবি ও পায়জামা", icon: "fa-user-tie" },
+            { name: "কটি ও পাগড়ী", icon: "fa-vest" },
+            { name: "জায়নামাজ ও তসবিহ", icon: "fa-layer-group" },
+            { name: "কাশ্মীরি রুমাল", icon: "fa-rug" },
+            { name: "কম্বো অফার", icon: "fa-gift" }
         ];
 
         const ICON_MAP = {
-            "দেশী আতর": "🧴", "বিদেশী আতর": "🧪", "টুপি": "🧢", "টি-শার্ট": "👕",
-            "পাঞ্জাবি ও পায়জামা": "🧥", "কটি ও পাগড়ী": "👳", "জায়নামাজ ও তসবিহ": "🕌",
-            "কাশ্মীরি রুমাল": "🧣", "কম্বো অফার": "🎁"
+            "দেশী আতর": "fa-spray-can-sparkles",
+            "বিদেশী আতর": "fa-bottle-droplet",
+            "টুপি": "fa-hat-cowboy",
+            "টি-শার্ট": "fa-shirt",
+            "পাঞ্জাবি ও পায়জামা": "fa-user-tie",
+            "কটি ও পাগড়ী": "fa-vest",
+            "জায়নামাজ ও তসবিহ": "fa-layer-group",
+            "কাশ্মীরি রুমাল": "fa-rug",
+            "কম্বো অফার": "fa-gift"
         };
 
         function normalizeCategoryItem(item) {
             if (typeof item === 'string') {
-                return { name: item, icon: ICON_MAP[item] || '🏷️' };
+                return { name: item, icon: ICON_MAP[item] || 'fa-tag' };
             }
-            return { name: item.name, icon: item.icon || ICON_MAP[item.name] || '🏷️' };
+            const iconVal = (item.icon && item.icon.startsWith('fa-')) ? item.icon : (ICON_MAP[item.name] || 'fa-tag');
+            return { name: item.name, icon: iconVal };
         }
 
         let categories = [...DEFAULT_CATEGORIES];
@@ -448,21 +455,23 @@
 
             const desktopNav = document.getElementById('desktopCategoryNav');
             desktopNav.innerHTML = `<li><button onclick="filterCategory('all')" class="hover:text-primary transition whitespace-nowrap">সকল পণ্য</button></li>` +
-                categories.map(c => `<li><button onclick="filterCategory('${c.name}')" class="${c.name === 'কম্বো অফার' ? 'text-primary font-bold' : ''} hover:text-primary transition whitespace-nowrap">${c.icon} ${c.name}</button></li>`).join('');
+                categories.map(c => `<li><button onclick="filterCategory('${c.name}')" class="${c.name === 'কম্বো অফার' ? 'text-primary font-bold' : ''} hover:text-primary transition whitespace-nowrap"><i class="fa-solid ${c.icon} mr-1.5 text-primary/90"></i>${c.name}</button></li>`).join('');
 
             const featGrid = document.getElementById('featuredCategoriesGrid');
             featGrid.innerHTML = categories.map(c => `
                 <div onclick="filterCategory('${c.name}')" class="bg-white p-3 rounded-xl border hover:border-primary cursor-pointer transition shadow-sm">
-                    <div class="w-11 h-11 mx-auto bg-orange-50 rounded-full flex items-center justify-center text-2xl mb-1.5">${c.icon}</div>
+                    <div class="w-12 h-12 mx-auto bg-orange-50 text-primary rounded-full flex items-center justify-center text-xl mb-2">
+                        <i class="fa-solid ${c.icon}"></i>
+                    </div>
                     <p class="text-xs font-semibold line-clamp-1">${c.name}</p>
                 </div>`).join('');
 
             document.getElementById('mobileCategoryList').innerHTML =
                 `<li><button onclick="filterCategory('all'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">সকল পণ্য</button></li>` +
-                categories.map(c => `<li><button onclick="filterCategory('${c.name}'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b">${c.icon} ${c.name}</button></li>`).join('');
+                categories.map(c => `<li><button onclick="filterCategory('${c.name}'); toggleMobileMenu()" class="w-full text-left py-1.5 border-b"><i class="fa-solid ${c.icon} text-primary w-5"></i> ${c.name}</button></li>`).join('');
 
             document.getElementById('footerCategoryList').innerHTML =
-                categories.slice(0, 6).map(c => `<li><button onclick="filterCategory('${c.name}')" class="hover:text-primary">${c.icon} ${c.name}</button></li>`).join('');
+                categories.slice(0, 6).map(c => `<li><button onclick="filterCategory('${c.name}')" class="hover:text-primary"><i class="fa-solid ${c.icon} text-primary w-5"></i> ${c.name}</button></li>`).join('');
         }
 
         async function loadStoreSettings() {
