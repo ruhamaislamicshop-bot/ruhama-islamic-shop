@@ -66,7 +66,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Left Column: Product Form, Categories, Coupons, Reviews & Settings -->
+            <!-- Left Column -->
             <div class="space-y-6">
                 <!-- Add / Edit Product Form -->
                 <div id="productFormBox" class="bg-white p-5 rounded-xl shadow border-2 border-transparent">
@@ -84,7 +84,7 @@
                             <input type="number" id="pOldPrice" placeholder="পূর্বের মূল্য (অপশনাল)" class="w-full border p-2.5 rounded-lg">
                         </div>
 
-                        <!-- Dynamic Variants (ml for Perfume / Size for T-shirt, Panjabi, Tupi) -->
+                        <!-- Dynamic Variants -->
                         <div class="bg-orange-50/70 border border-orange-200 p-3 rounded-lg space-y-2">
                             <div class="flex justify-between items-center">
                                 <span class="text-xs font-bold text-gray-700">মিলি (ml) বা সাইজ ও আলাদা দাম (অপশনাল):</span>
@@ -117,35 +117,27 @@
                     </div>
                 </div>
 
-                <!-- Dynamic Category Management (Add, Edit & Emoji) -->
+                <!-- Dynamic Category Management (Vector Icons + Add/Edit/Delete) -->
                 <div class="bg-white p-5 rounded-xl shadow">
                     <div class="flex justify-between items-center border-b pb-2 mb-3">
                         <h3 id="catFormHeading" class="font-bold text-lg">ক্যাটাগরি যোগ, এডিট ও ডিলিট</h3>
                         <button id="cancelCatEditBtn" onclick="resetCategoryForm()" class="hidden text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded font-bold">বাতিল</button>
                     </div>
                     <input type="hidden" id="editCatIndex" value="-1">
+                    <input type="hidden" id="newCatIcon" value="fa-tag">
                     
-                    <div class="space-y-2 mb-3 text-sm">
-                        <div class="flex gap-2">
-                            <input type="text" id="newCatIcon" value="🏷️" placeholder="ইমোজি" title="ইমোজি বা লোগো দিন" class="w-16 text-center text-lg border p-2 rounded-lg bg-orange-50/40">
+                    <div class="space-y-2.5 mb-3 text-sm">
+                        <div class="flex gap-2 items-center">
+                            <div id="selectedIconPreview" class="w-10 h-10 bg-orange-50 text-orange-600 border border-orange-200 rounded-lg flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-tag"></i>
+                            </div>
                             <input type="text" id="newCatName" placeholder="ক্যাটাগরির নাম লিখুন..." class="flex-1 border p-2 rounded-lg">
                             <button id="saveCatBtn" onclick="saveCategory()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold px-3.5 py-2 rounded-lg">যোগ করুন</button>
                         </div>
-                        <!-- Quick Emoji Picker -->
-                        <div class="flex flex-wrap items-center gap-1 text-base bg-gray-50 p-1.5 rounded border">
-                            <span class="text-[11px] text-gray-500 mr-1">ইমোজি বাছুন:</span>
-                            <button type="button" onclick="pickCatEmoji('🧴')" class="hover:bg-white px-1 rounded">🧴</button>
-                            <button type="button" onclick="pickCatEmoji('🧪')" class="hover:bg-white px-1 rounded">🧪</button>
-                            <button type="button" onclick="pickCatEmoji('🧢')" class="hover:bg-white px-1 rounded">🧢</button>
-                            <button type="button" onclick="pickCatEmoji('👕')" class="hover:bg-white px-1 rounded">👕</button>
-                            <button type="button" onclick="pickCatEmoji('🧥')" class="hover:bg-white px-1 rounded">🧥</button>
-                            <button type="button" onclick="pickCatEmoji('👳')" class="hover:bg-white px-1 rounded">👳</button>
-                            <button type="button" onclick="pickCatEmoji('🕌')" class="hover:bg-white px-1 rounded">🕌</button>
-                            <button type="button" onclick="pickCatEmoji('📿')" class="hover:bg-white px-1 rounded">📿</button>
-                            <button type="button" onclick="pickCatEmoji('🧣')" class="hover:bg-white px-1 rounded">🧣</button>
-                            <button type="button" onclick="pickCatEmoji('🎁')" class="hover:bg-white px-1 rounded">🎁</button>
-                            <button type="button" onclick="pickCatEmoji('📖')" class="hover:bg-white px-1 rounded">📖</button>
-                            <button type="button" onclick="pickCatEmoji('🌿')" class="hover:bg-white px-1 rounded">🌿</button>
+                        <!-- Clean Vector Icon Picker -->
+                        <div class="bg-gray-50 p-2 rounded-lg border">
+                            <p class="text-[11px] text-gray-500 mb-1.5">পছন্দের আইকন বাছাই করুন:</p>
+                            <div id="iconPickerGrid" class="flex flex-wrap gap-1.5 text-sm"></div>
                         </div>
                     </div>
                     <div id="categoryListAdmin" class="flex flex-wrap gap-2 text-xs"></div>
@@ -242,22 +234,35 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        const AVAILABLE_ICONS = [
+            "fa-spray-can-sparkles", "fa-bottle-droplet", "fa-hat-cowboy", "fa-shirt",
+            "fa-user-tie", "fa-vest", "fa-layer-group", "fa-rug",
+            "fa-gift", "fa-kaaba", "fa-mosque", "fa-book-quran",
+            "fa-star-and-crescent", "fa-gem", "fa-bag-shopping", "fa-tag"
+        ];
+
         const DEFAULT_CATEGORIES = [
-            { name: "দেশী আতর", icon: "🧴" },
-            { name: "বিদেশী আতর", icon: "🧪" },
-            { name: "টুপি", icon: "🧢" },
-            { name: "টি-শার্ট", icon: "👕" },
-            { name: "পাঞ্জাবি ও পায়জামা", icon: "🧥" },
-            { name: "কটি ও পাগড়ী", icon: "👳" },
-            { name: "জায়নামাজ ও তসবিহ", icon: "🕌" },
-            { name: "কাশ্মীরি রুমাল", icon: "🧣" },
-            { name: "কম্বো অফার", icon: "🎁" }
+            { name: "দেশী আতর", icon: "fa-spray-can-sparkles" },
+            { name: "বিদেশী আতর", icon: "fa-bottle-droplet" },
+            { name: "টুপি", icon: "fa-hat-cowboy" },
+            { name: "টি-শার্ট", icon: "fa-shirt" },
+            { name: "পাঞ্জাবি ও পায়জামা", icon: "fa-user-tie" },
+            { name: "কটি ও পাগড়ী", icon: "fa-vest" },
+            { name: "জায়নামাজ ও তসবিহ", icon: "fa-layer-group" },
+            { name: "কাশ্মীরি রুমাল", icon: "fa-rug" },
+            { name: "কম্বো অফার", icon: "fa-gift" }
         ];
 
         const ICON_MAP = {
-            "দেশী আতর": "🧴", "বিদেশী আতর": "🧪", "টুপি": "🧢", "টি-শার্ট": "👕",
-            "পাঞ্জাবি ও পায়জামা": "🧥", "কটি ও পাগড়ী": "👳", "জায়নামাজ ও তসবিহ": "🕌",
-            "কাশ্মীরি রুমাল": "🧣", "কম্বো অফার": "🎁"
+            "দেশী আতর": "fa-spray-can-sparkles",
+            "বিদেশী আতর": "fa-bottle-droplet",
+            "টুপি": "fa-hat-cowboy",
+            "টি-শার্ট": "fa-shirt",
+            "পাঞ্জাবি ও পায়জামা": "fa-user-tie",
+            "কটি ও পাগড়ী": "fa-vest",
+            "জায়নামাজ ও তসবিহ": "fa-layer-group",
+            "কাশ্মীরি রুমাল": "fa-rug",
+            "কম্বো অফার": "fa-gift"
         };
 
         let currentCategories = [...DEFAULT_CATEGORIES];
@@ -265,10 +270,27 @@
 
         function normalizeCategoryItem(item) {
             if (typeof item === 'string') {
-                return { name: item, icon: ICON_MAP[item] || '🏷️' };
+                return { name: item, icon: ICON_MAP[item] || 'fa-tag' };
             }
-            return { name: item.name, icon: item.icon || ICON_MAP[item.name] || '🏷️' };
+            const iconVal = (item.icon && item.icon.startsWith('fa-')) ? item.icon : (ICON_MAP[item.name] || 'fa-tag');
+            return { name: item.name, icon: iconVal };
         }
+
+        // Render Vector Icon Picker
+        function renderIconPicker() {
+            const selected = document.getElementById('newCatIcon').value || 'fa-tag';
+            document.getElementById('selectedIconPreview').innerHTML = `<i class="fa-solid ${selected}"></i>`;
+            document.getElementById('iconPickerGrid').innerHTML = AVAILABLE_ICONS.map(ic => `
+                <button type="button" onclick="selectCatIcon('${ic}')" class="w-8 h-8 rounded flex items-center justify-center border transition ${selected === ic ? 'bg-orange-600 text-white border-orange-600' : 'bg-white text-orange-600 hover:bg-orange-50'}">
+                    <i class="fa-solid ${ic}"></i>
+                </button>
+            `).join('');
+        }
+
+        window.selectCatIcon = function(iconClass) {
+            document.getElementById('newCatIcon').value = iconClass;
+            renderIconPicker();
+        };
 
         window.formatImageUrl = function(url) {
             if (!url) return '';
@@ -291,7 +313,6 @@
             }
         };
 
-        // Variant Rows (ml or Size with separate price)
         window.addVariantRow = function(label = '', price = '') {
             const container = document.getElementById('variantsContainer');
             const row = document.createElement('div');
@@ -319,6 +340,7 @@
             if (user) {
                 document.getElementById('loginBox').classList.add('hidden');
                 document.getElementById('dashboardBox').classList.remove('hidden');
+                renderIconPicker();
                 loadAdminData();
             } else {
                 document.getElementById('loginBox').classList.remove('hidden');
@@ -334,11 +356,6 @@
         };
 
         window.logoutAdmin = () => signOut(auth);
-
-        // Category Management (Add, Edit with Emoji & Delete)
-        window.pickCatEmoji = function(emoji) {
-            document.getElementById('newCatIcon').value = emoji;
-        };
 
         async function loadCategories() {
             try {
@@ -358,13 +375,13 @@
         function renderCategoryControls() {
             const select = document.getElementById('pCategory');
             const prevVal = select.value;
-            select.innerHTML = currentCategories.map(c => `<option value="${c.name}">${c.icon} ${c.name}</option>`).join('');
+            select.innerHTML = currentCategories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
             if (currentCategories.some(c => c.name === prevVal)) select.value = prevVal;
 
             const listDiv = document.getElementById('categoryListAdmin');
             listDiv.innerHTML = currentCategories.map((c, idx) => `
                 <span class="inline-flex items-center gap-1.5 bg-gray-100 border px-2.5 py-1 rounded-full font-semibold">
-                    <span>${c.icon}</span>
+                    <i class="fa-solid ${c.icon} text-orange-600"></i>
                     <span>${c.name}</span>
                     <button onclick="startEditCategory(${idx})" class="text-blue-600 hover:text-blue-800 ml-1" title="এডিট"><i class="fa-solid fa-pen text-[10px]"></i></button>
                     <button onclick="deleteCategory(${idx})" class="text-red-600 hover:text-red-800 font-bold ml-0.5" title="ডিলিট">×</button>
@@ -376,8 +393,9 @@
             const cat = currentCategories[idx];
             if (!cat) return;
             document.getElementById('editCatIndex').value = idx;
-            document.getElementById('newCatIcon').value = cat.icon || '🏷️';
+            document.getElementById('newCatIcon').value = cat.icon || 'fa-tag';
             document.getElementById('newCatName').value = cat.name;
+            renderIconPicker();
             document.getElementById('catFormHeading').innerText = "ক্যাটাগরি এডিট করুন";
             document.getElementById('saveCatBtn').innerText = "সেভ করুন";
             document.getElementById('saveCatBtn').className = "bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg";
@@ -386,8 +404,9 @@
 
         window.resetCategoryForm = function() {
             document.getElementById('editCatIndex').value = "-1";
-            document.getElementById('newCatIcon').value = "🏷️";
+            document.getElementById('newCatIcon').value = "fa-tag";
             document.getElementById('newCatName').value = "";
+            renderIconPicker();
             document.getElementById('catFormHeading').innerText = "ক্যাটাগরি যোগ, এডিট ও ডিলিট";
             document.getElementById('saveCatBtn').innerText = "যোগ করুন";
             document.getElementById('saveCatBtn').className = "bg-orange-600 hover:bg-orange-700 text-white font-bold px-3.5 py-2 rounded-lg";
@@ -396,7 +415,7 @@
 
         window.saveCategory = async function() {
             const idx = Number(document.getElementById('editCatIndex').value);
-            const icon = document.getElementById('newCatIcon').value.trim() || '🏷️';
+            const icon = document.getElementById('newCatIcon').value.trim() || 'fa-tag';
             const name = document.getElementById('newCatName').value.trim();
             if (!name) return alert("ক্যাটাগরির নাম লিখুন।");
 
@@ -436,7 +455,6 @@
             }
         };
 
-        // Add or Update Product
         window.saveProduct = async function() {
             const editId = document.getElementById('editProductId').value;
             const name = document.getElementById('pName').value.trim();
@@ -472,7 +490,7 @@
             document.getElementById('editProductId').value = p.id;
             document.getElementById('pName').value = p.name || '';
             if (!currentCategories.some(c => c.name === p.category)) {
-                currentCategories.push({ name: p.category, icon: '🏷️' });
+                currentCategories.push({ name: p.category, icon: 'fa-tag' });
                 renderCategoryControls();
             }
             document.getElementById('pCategory').value = p.category;
@@ -518,7 +536,6 @@
             }
         };
 
-        // Order Status & Live Tracking Note Update
         window.updateOrderStatus = async function(id, status) {
             await updateDoc(doc(db, "orders", id), { status });
             loadAdminData();
@@ -537,7 +554,6 @@
             }
         };
 
-        // Wholesale Requests
         window.deleteWholesale = async function(id) {
             if (confirm("এই পাইকারি রিকোয়েস্টটি ডিলিট করতে চান?")) {
                 await deleteDoc(doc(db, "wholesale_orders", id));
@@ -545,7 +561,6 @@
             }
         };
 
-        // Coupons
         window.addCoupon = async function() {
             const code = document.getElementById('couponCode').value.trim().toUpperCase();
             const type = document.getElementById('couponType').value;
@@ -564,7 +579,6 @@
             }
         };
 
-        // Customer Reviews
         window.addReview = async function() {
             const name = document.getElementById('revName').value.trim();
             const location = document.getElementById('revLocation').value.trim() || 'বাংলাদেশ';
@@ -631,7 +645,6 @@
         async function loadAdminData() {
             await loadCategories();
 
-            // Load Products
             const prodSnap = await getDocs(collection(db, "products"));
             const prodList = document.getElementById('adminProductList');
             prodList.innerHTML = '';
@@ -660,7 +673,6 @@
                 </div>`;
             });
 
-            // Load Orders
             let orderDocs = [];
             try {
                 const orderSnap = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc")));
@@ -690,13 +702,10 @@
                     <p class="text-xs text-gray-600">ঠিকানা: ${o.customerAddress}</p>
                     <p class="text-xs font-semibold text-gray-800">পণ্য: ${itemsText}</p>
                     <p class="text-xs text-blue-700">পেমেন্ট: ${o.paymentMethod} | TrxID: ${o.trxId}</p>
-                    
-                    <!-- Live Tracking Location Input -->
                     <div class="flex gap-1.5 pt-1">
-                        <input type="text" id="trackNote_${docSnap.id}" value="${o.trackingNote || ''}" placeholder="পণ্যটি এখন কোথায় আছে লিখুন (যেমন: টাঙ্গাইল হাব-এ আছে)..." class="flex-1 border bg-white rounded px-2.5 py-1 text-xs">
+                        <input type="text" id="trackNote_${docSnap.id}" value="${o.trackingNote || ''}" placeholder="পণ্যটি এখন কোথায় আছে লিখুন..." class="flex-1 border bg-white rounded px-2.5 py-1 text-xs">
                         <button onclick="saveTrackingNote('${docSnap.id}')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded text-xs font-bold">লোকেশন আপডেট</button>
                     </div>
-
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <span class="text-xs font-bold px-2 py-0.5 rounded bg-yellow-200 text-yellow-800">${o.status}</span>
                         <div class="flex items-center gap-2">
@@ -714,7 +723,6 @@
             });
             document.getElementById('statSales').innerText = `৳${totalSales}`;
 
-            // Load Wholesale Orders
             const wSnap = await getDocs(collection(db, "wholesale_orders"));
             document.getElementById('statWholesale').innerText = wSnap.size;
             const wList = document.getElementById('wholesaleList');
@@ -732,7 +740,6 @@
                 </div>`;
             });
 
-            // Load Coupons
             const cSnap = await getDocs(collection(db, "coupons"));
             const cList = document.getElementById('couponListAdmin');
             cList.innerHTML = '';
@@ -745,7 +752,6 @@
                 </div>`;
             });
 
-            // Load Reviews
             const rSnap = await getDocs(collection(db, "reviews"));
             const rList = document.getElementById('reviewListAdmin');
             rList.innerHTML = '';
